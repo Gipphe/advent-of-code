@@ -16,6 +16,7 @@ dependencies:
   - base >= 4.7 && < 5
   - containers
   - deepseq
+  - extra
   - file-embed
   - hashable
   - megaparsec
@@ -84,9 +85,11 @@ tests:
       - -with-rtsopts=-N
     dependencies:
       - advent-of-code
+      - hspec
       - tasty
       - tasty-hunit
       - tasty-discover
+      - tasty-hspec
 
 benchmarks:
   advent-of-code-profile:

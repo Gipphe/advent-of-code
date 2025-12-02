@@ -79,6 +79,9 @@ library
       Y2023
       Y2023.Day1
       Y2023.Input
+      Y2025
+      Y2025.Day1
+      Y2025.Input
       Year
   other-modules:
       Paths_advent_of_code
@@ -107,6 +110,7 @@ library
       base >=4.7 && <5
     , containers
     , deepseq
+    , extra
     , file-embed
     , hashable
     , megaparsec
@@ -146,6 +150,7 @@ executable advent-of-code-exe
     , base >=4.7 && <5
     , containers
     , deepseq
+    , extra
     , file-embed
     , hashable
     , megaparsec
@@ -197,6 +202,7 @@ test-suite advent-of-code-test
       Y2022.Day6Spec
       Y2022.Day7Spec
       Y2022.Day8Spec
+      Y2025.Day1Spec
       Paths_advent_of_code
   hs-source-dirs:
       test
@@ -224,12 +230,15 @@ test-suite advent-of-code-test
     , base >=4.7 && <5
     , containers
     , deepseq
+    , extra
     , file-embed
     , hashable
+    , hspec
     , megaparsec
     , parser-combinators
     , tasty
     , tasty-discover
+    , tasty-hspec
     , tasty-hunit
     , text
     , time
@@ -267,6 +276,7 @@ benchmark advent-of-code-profile
     , base >=4.7 && <5
     , containers
     , deepseq
+    , extra
     , file-embed
     , hashable
     , megaparsec

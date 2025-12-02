@@ -6,6 +6,7 @@ import Data.Foldable (sequenceA_)
 import Data.List (intersperse)
 import Data.Map.Strict (Map)
 import System.Environment (getArgs)
+import Y2025 (y2025)
 
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S
@@ -41,4 +42,4 @@ main = do
 
 
 years :: Map Int (Selection -> IO ())
-years = M.fromList [(2020, y2020), (2021, y2021), (2022, y2022), (2023, y2023)]
+years = M.fromList [(2020, y2020), (2021, y2021), (2022, y2022), (2023, y2023), (2025, y2025)]
