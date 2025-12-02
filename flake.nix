@@ -25,7 +25,9 @@
                   cabal-install
                   fourmolu
                   ghcid
+                  haskell-language-server
                   hpack
+                  tasty-discover
                 ]
               );
           };
