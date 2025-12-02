@@ -4,12 +4,7 @@
     flake-utils.url = "github:numtide/flake-utils";
   };
   outputs =
-    inputs@{
-      self,
-      nixpkgs,
-      flake-utils,
-      ...
-    }:
+    { nixpkgs, flake-utils, ... }:
     flake-utils.lib.eachDefaultSystem (
       system:
       let
@@ -28,9 +23,9 @@
                 with pkgs.haskellPackages;
                 [
                   cabal-install
+                  fourmolu
                   ghcid
                   hpack
-                  fourmolu
                 ]
               );
           };
