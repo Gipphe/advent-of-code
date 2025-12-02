@@ -81,6 +81,7 @@ library
       Y2023.Input
       Y2025
       Y2025.Day1
+      Y2025.Day2
       Y2025.Input
       Year
   other-modules:
