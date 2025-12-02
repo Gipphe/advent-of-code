@@ -1,1 +1,5 @@
 :set prompt "> "
+:set -fwarn-unused-binds -fwarn-unused-imports
+:set -isrc
+:command "cabal repl"
+:load app/Main
