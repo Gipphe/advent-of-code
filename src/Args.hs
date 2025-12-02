@@ -7,7 +7,6 @@ module Args
     ) where
 
 import Data.Char (isDigit)
-import Data.Foldable (foldl')
 import Data.List (isInfixOf)
 import Data.Set (Set)
 

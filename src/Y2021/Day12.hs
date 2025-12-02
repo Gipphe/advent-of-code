@@ -7,7 +7,6 @@ module Y2021.Day12
 
 import Data.Bifunctor (bimap)
 import Data.Char (isUpper)
-import Data.Foldable (foldl')
 import Data.Map.Strict (Map, (!))
 import Data.Set (Set)
 

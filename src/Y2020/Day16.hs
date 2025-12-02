@@ -2,7 +2,6 @@ module Y2020.Day16 where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
-import Data.Foldable (foldl')
 import Data.Function (on)
 import Data.List (isPrefixOf, sortOn, transpose, (\\))
 import Data.Map.Strict (Map)

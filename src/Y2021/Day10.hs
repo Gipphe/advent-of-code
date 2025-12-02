@@ -7,7 +7,6 @@ module Y2021.Day10
     , input
     ) where
 
-import Data.Foldable (foldl')
 import Data.Maybe (isNothing, mapMaybe)
 
 import Day (SomeDay (SomeDay), Task, runTask)

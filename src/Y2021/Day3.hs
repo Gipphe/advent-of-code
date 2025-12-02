@@ -10,7 +10,6 @@ module Y2021.Day3
 import Control.Arrow ((&&&))
 import Data.Bifunctor (bimap)
 import Data.Char (digitToInt)
-import Data.Foldable (foldl')
 import Data.List (transpose)
 import GHC.Float (int2Double)
 

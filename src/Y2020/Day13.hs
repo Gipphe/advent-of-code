@@ -1,6 +1,5 @@
 module Y2020.Day13 where
 
-import Data.Foldable (foldl')
 import Data.List (find, sortOn)
 import Data.Maybe (catMaybes, fromJust, mapMaybe)
 

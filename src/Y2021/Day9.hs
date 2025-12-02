@@ -8,7 +8,6 @@ module Y2021.Day9
     ) where
 
 import Data.Char (digitToInt)
-import Data.Foldable (foldl')
 import Data.List (sortOn)
 import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Ord (Down (Down))

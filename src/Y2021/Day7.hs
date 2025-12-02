@@ -7,7 +7,6 @@ module Y2021.Day7
     , input
     ) where
 
-import Data.Foldable (foldl')
 import Data.List (sort)
 
 import Day (SomeDay (..), Task, runTask)

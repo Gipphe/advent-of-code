@@ -7,7 +7,6 @@ module Y2021.Day8
     , input
     ) where
 
-import Data.Foldable (foldl')
 import Data.Functor (($>))
 import Data.List (find)
 import Data.Maybe (fromMaybe)

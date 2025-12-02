@@ -1,7 +1,5 @@
 module Y2020.Day12 where
 
-import Data.Foldable (foldl')
-
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day12Input)
 

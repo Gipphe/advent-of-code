@@ -6,7 +6,6 @@ import Data.Bits (clearBit, setBit, (.&.), (.|.))
 import Data.Char (digitToInt)
 import Data.Functor (($>))
 import Data.IntMap.Strict (insert)
-import Data.List (foldl')
 import Data.Set (Set)
 import Data.Void (Void)
 import Text.Megaparsec (Parsec, count, errorBundlePretty, parse, sepEndBy, some)
@@ -41,8 +40,8 @@ day14Task1 = pure $ computeTask1 parsedInput
 
 
 computeTask1 :: [Instr] -> Int
-computeTask1 (NewBitMask firstBitmask : instrutions) =
-    foldl' (+) 0 . snd $ foldl' go (firstBitmask, mempty) instrutions
+computeTask1 (NewBitMask firstBitmask : instructions) =
+    foldl' (+) 0 . snd $ foldl' go (firstBitmask, mempty) instructions
   where
     go (!bitmask, !res) = \case
         NewBitMask mask -> (mask, res)

@@ -7,7 +7,6 @@ module Y2021.Day11
     ) where
 
 import Data.Char (digitToInt)
-import Data.Foldable (foldl')
 import Data.Map.Strict (Map)
 
 import qualified Data.Map.Strict as M

@@ -11,7 +11,7 @@ where
 import Control.Applicative (asum)
 import Data.Bifunctor (Bifunctor (bimap))
 import Data.Char (isDigit)
-import Data.List (foldl', isPrefixOf)
+import Data.List (isPrefixOf)
 import Data.Maybe (maybeToList)
 
 import Day (SomeDay (..), Task, runTask)
