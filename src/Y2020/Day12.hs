@@ -2,44 +2,60 @@ module Y2020.Day12 where
 
 import Data.Foldable (foldl')
 
-import Day (Day, SomeDay(..), Task, runTask)
+import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day12Input)
+
 
 someDay12 :: SomeDay
 someDay12 = SomeDay day12
+
 
 day12 :: Day 12 ()
 day12 = do
     runTask day12Task1
     runTask day12Task2
 
+
 parseInput :: String -> [Action]
 parseInput = fmap parseAction . lines
+
 
 parsedInput :: [Action]
 parsedInput = parseInput day12Input
 
+
 day12Task1 :: Task 1 Int
 day12Task1 = pure $ computeTask1 parsedInput
 
+
 computeTask1 :: [Action] -> Int
-computeTask1 = manhattanDistance . boatPos . foldl'
-    (flip applyActionToBoat)
-    (Boat East mempty)
+computeTask1 =
+    manhattanDistance
+        . boatPos
+        . foldl'
+            (flip applyActionToBoat)
+            (Boat East mempty)
+
 
 day12Task2 :: Task 2 Int
 day12Task2 = pure $ computeTask2 parsedInput
 
+
 computeTask2 :: [Action] -> Int
-computeTask2 = manhattanDistance . waypointBoatPos . foldl'
-    (flip applyActionToWaypoint)
-    (Waypoint (Pos 10 1) mempty)
+computeTask2 =
+    manhattanDistance
+        . waypointBoatPos
+        . foldl'
+            (flip applyActionToWaypoint)
+            (Waypoint (Pos 10 1) mempty)
+
 
 applyActionToWaypoint :: Action -> Waypoint -> Waypoint
 applyActionToWaypoint action (Waypoint wp bp) = case action of
     MoveDir movedir steps -> Waypoint (wp <> moveInDir movedir steps) bp
-    Forward steps         -> Waypoint wp (bp <> multiplyPos steps wp)
-    Turn turnDir deg      -> Waypoint (turnWaypoint turnDir deg wp) bp
+    Forward steps -> Waypoint wp (bp <> multiplyPos steps wp)
+    Turn turnDir deg -> Waypoint (turnWaypoint turnDir deg wp) bp
+
 
 turnWaypoint :: Turn -> Int -> Pos -> Pos
 turnWaypoint turnDir deg wp = case turnDir of
@@ -52,55 +68,66 @@ turnWaypoint turnDir deg wp = case turnDir of
     rotR (Pos x y) = Pos y (-x)
     numTurns = (deg `div` 90) `mod` 4
 
+
 multiplyPos :: Int -> Pos -> Pos
 multiplyPos n (Pos x y) = Pos (x * n) (y * n)
+
 
 manhattanDistance :: Pos -> Int
 manhattanDistance (Pos x y) = abs x + abs y
 
+
 applyActionToBoat :: Action -> Boat -> Boat
 applyActionToBoat action (Boat dir pos) = case action of
     MoveDir movedir steps -> Boat dir (pos <> moveInDir movedir steps)
-    Forward steps         -> Boat dir (pos <> moveInDir dir steps)
-    Turn turnDir deg      -> Boat (turn turnDir deg dir) pos
+    Forward steps -> Boat dir (pos <> moveInDir dir steps)
+    Turn turnDir deg -> Boat (turn turnDir deg dir) pos
+
 
 turn :: Turn -> Int -> Direction -> Direction
 turn t deg dir = case t of
     TurnL -> enumDown steps dir
     TurnR -> enumUp steps dir
-    where steps = deg `div` 90
+  where
+    steps = deg `div` 90
+
 
 moveInDir :: Direction -> Int -> Pos
 moveInDir dir len = case dir of
     North -> Pos 0 len
-    East  -> Pos len 0
+    East -> Pos len 0
     South -> Pos 0 (-len)
-    West  -> Pos (-len) 0
+    West -> Pos (-len) 0
 
-enumUp :: (Enum a, Bounded a, Eq a) => Int -> a -> a
+
+enumUp :: (Bounded a, Enum a, Eq a) => Int -> a -> a
 enumUp 0 x = x
 enumUp n x
-    | n < 0         = error "enumUp: n less than 0"
+    | n < 0 = error "enumUp: n less than 0"
     | x == maxBound = enumUp (n - 1) minBound
-    | otherwise     = enumUp (n - 1) (succ x)
+    | otherwise = enumUp (n - 1) (succ x)
 
-enumDown :: (Enum a, Bounded a, Eq a) => Int -> a -> a
+
+enumDown :: (Bounded a, Enum a, Eq a) => Int -> a -> a
 enumDown 0 x = x
 enumDown n x
-    | n < 0         = error "enumDown: n less than 0"
+    | n < 0 = error "enumDown: n less than 0"
     | x == minBound = enumDown (n - 1) maxBound
-    | otherwise     = enumDown (n - 1) (pred x)
+    | otherwise = enumDown (n - 1) (pred x)
+
 
 data Waypoint = Waypoint
-    { waypointPos     :: Pos
+    { waypointPos :: Pos
     , waypointBoatPos :: Pos
     }
+
 
 data Boat = Boat
     { boatDir :: Direction
     , boatPos :: Pos
     }
-    deriving Show
+    deriving (Show)
+
 
 data Pos = Pos
     { posX :: Int
@@ -108,30 +135,37 @@ data Pos = Pos
     }
     deriving (Eq, Ord, Show)
 
+
 instance Semigroup Pos where
     (Pos x1 y1) <> (Pos x2 y2) = Pos (x1 + x2) (y1 + y2)
+
 
 instance Monoid Pos where
     mempty = Pos 0 0
 
+
 data Turn = TurnL | TurnR
     deriving (Show)
+
 
 data Direction
     = North
     | East
     | South
     | West
-    deriving (Eq, Ord, Enum, Bounded, Show)
+    deriving (Bounded, Enum, Eq, Ord, Show)
+
 
 instance Semigroup Direction where
     _ <> x = x
+
 
 data Action
     = MoveDir Direction Int
     | Turn Turn Int
     | Forward Int
     deriving (Show)
+
 
 parseAction :: String -> Action
 parseAction = \case
@@ -142,4 +176,4 @@ parseAction = \case
     'L' : len -> Turn TurnL $ read len
     'R' : len -> Turn TurnR $ read len
     'F' : len -> Forward $ read len
-    x         -> error $ "Unrecognized command: '" <> x <> "'"
+    x -> error $ "Unrecognized command: '" <> x <> "'"

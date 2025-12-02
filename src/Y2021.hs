@@ -17,19 +17,21 @@ import Y2021.Day8
 import Y2021.Day9
 import Year
 
+
 y2021 :: Selection -> IO ()
-y2021 = runYear
-    2021
-    [ someDay1
-    , someDay2
-    , someDay3
-    , someDay4
-    , someDay5
-    , someDay6
-    , someDay7
-    , someDay8
-    , someDay9
-    , someDay10
-    , someDay11
-    , someDay12
-    ]
+y2021 =
+    runYear
+        2021
+        [ someDay1
+        , someDay2
+        , someDay3
+        , someDay4
+        , someDay5
+        , someDay6
+        , someDay7
+        , someDay8
+        , someDay9
+        , someDay10
+        , someDay11
+        , someDay12
+        ]
