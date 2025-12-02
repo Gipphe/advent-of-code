@@ -12,8 +12,8 @@ module Day
 
 import Control.DeepSeq (NFData, force)
 import Control.Exception (evaluate)
-import Control.Monad.IO.Class (MonadIO (..))
-import Data.Proxy (Proxy (..))
+import Control.Monad.IO.Class (MonadIO, liftIO)
+import Data.Proxy (Proxy (Proxy))
 import Data.Time.Clock.POSIX (getPOSIXTime)
 import GHC.TypeLits (KnownNat, Nat, natVal)
 

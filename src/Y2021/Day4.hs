@@ -21,6 +21,8 @@ import Text.Megaparsec
     )
 import Text.Megaparsec.Char (char, digitChar)
 
+import Data.List.NonEmpty qualified as NonEmpty
+
 import Day (Day, SomeDay (..), Task, runTask)
 import Util (splitOnDoubleNewline, trim)
 import Y2021.Input (day4Input)
@@ -46,7 +48,7 @@ day4Task2 = pure $ computeTask2 input
 
 computeTask1 :: ([Int], [Board]) -> Int
 computeTask1 =
-    uncurry (*) . second getUnMarkedSum . head . uncurry iterateBoards
+    uncurry (*) . second getUnMarkedSum . maybe (error "missing board") NonEmpty.head . NonEmpty.nonEmpty . uncurry iterateBoards
 
 
 computeTask2 :: ([Int], [Board]) -> Int

@@ -1,12 +1,11 @@
-module Y2020.Day17 where
+module Y2020.Day17 (someDay17) where
 
-import Data.List (intercalate)
 import Data.Vector (Vector, (!?))
 
-import qualified Data.Vector as V
+import Data.Vector qualified as V
 
 import Day (Day, SomeDay (..), Task, runTask)
-import Util (uncurry3, uncurry4)
+import Util (uncurry4)
 import Y2020.Input (day17Input)
 
 
@@ -72,23 +71,6 @@ type Plane = Vector Row
 type Row = Vector Bool
 
 
-showCube :: Cube -> String
-showCube = intercalate "\n\n" . fmap showPlane . V.toList
-
-
-showPlane :: Plane -> String
-showPlane = intercalate "\n" . fmap showRow . V.toList
-
-
-showRow :: Row -> String
-showRow = fmap showCell . V.toList
-
-
-showCell :: Bool -> Char
-showCell True = '#'
-showCell False = '.'
-
-
 countLiveInHCube :: HCube -> Int
 countLiveInHCube =
     length
@@ -103,10 +85,6 @@ countLiveInHCube =
 
 indexHCube :: HCube -> Int -> Int -> Int -> Int -> Bool
 indexHCube hc w z y x = Just True == ((!? x) =<< (!? y) =<< (!? z) =<< hc !? w)
-
-
-indexCube :: Cube -> Int -> Int -> Int -> Bool
-indexCube v z y x = Just True == ((!? x) =<< (!? y) =<< v !? z)
 
 
 growHCube :: HCube -> HCube
@@ -174,28 +152,12 @@ cycleState hcube w z y x = \case
     liveNeighbors = countLiveHCubeNeighbors hcube w z y x
 
 
-countLiveCubeNeighbors :: Cube -> Int -> Int -> Int -> Int
-countLiveCubeNeighbors cube z y x =
-    length $ filter id $ uncurry3 (indexCube cube) <$> cubeNeighborCoords z y x
-
-
 countLiveHCubeNeighbors :: HCube -> Int -> Int -> Int -> Int -> Int
 countLiveHCubeNeighbors hcube w z y x =
     length
         $ filter id
         $ uncurry4 (indexHCube hcube)
             <$> hCubeNeighborCoords w z y x
-
-
-cubeNeighborCoords :: Int -> Int -> Int -> [(Int, Int, Int)]
-cubeNeighborCoords z y x =
-    [ (z + z', y + y', x + x')
-    | let is = [-1 .. 1]
-    , z' <- is
-    , y' <- is
-    , x' <- is
-    , x' /= 0 || y' /= 0 || z' /= 0
-    ]
 
 
 hCubeNeighborCoords :: Int -> Int -> Int -> Int -> [(Int, Int, Int, Int)]

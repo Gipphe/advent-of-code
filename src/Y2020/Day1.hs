@@ -1,4 +1,4 @@
-module Y2020.Day1 where
+module Y2020.Day1 (someDay1) where
 
 import Data.List (find)
 

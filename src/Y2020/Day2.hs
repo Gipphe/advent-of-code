@@ -1,4 +1,4 @@
-module Y2020.Day2 where
+module Y2020.Day2 (someDay2) where
 
 import Data.Bifunctor (first)
 import Data.Vector (Vector, (!?))
@@ -7,7 +7,7 @@ import Text.Megaparsec (Parsec, label, many, manyTill, parse, some)
 import Text.Megaparsec.Char (char, digitChar, eol, letterChar, space)
 import Text.Read (readMaybe)
 
-import qualified Data.Vector as Vec
+import Data.Vector qualified as Vec
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day2Input)

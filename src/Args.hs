@@ -10,7 +10,7 @@ import Data.Char (isDigit)
 import Data.List (isInfixOf)
 import Data.Set (Set)
 
-import qualified Data.Set as S
+import Data.Set qualified as S
 
 import Util (split)
 
@@ -46,7 +46,7 @@ data Opts = Opts
     { yearSelection :: Selection
     , daySelection :: Selection
     }
-    deriving (Show)
+    deriving stock (Show)
 
 
 mergeOpts :: Opts -> Opts -> Opts
@@ -76,13 +76,13 @@ defaultOpts = Opts AllItems AllItems
 data Selection
     = AllItems
     | Specifier Specifier
-    deriving (Eq, Show)
+    deriving stock (Eq, Show)
 
 
 data Specifier
     = Single Int (Maybe Specifier)
     | Range Int Int (Maybe Specifier)
-    deriving (Eq, Show)
+    deriving stock (Eq, Show)
 
 
 evalSelection :: Selection -> Set Int

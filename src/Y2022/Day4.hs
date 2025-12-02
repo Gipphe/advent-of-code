@@ -5,7 +5,7 @@ module Y2022.Day4
     , input
     ) where
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Util (split)
 import Y2022.Input (day4Input)
 

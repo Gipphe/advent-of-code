@@ -1,6 +1,6 @@
-module Main where
+module Main (main) where
 
-import qualified Lib
+import Lib qualified
 
 
 main :: IO ()

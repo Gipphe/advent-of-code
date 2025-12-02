@@ -1,4 +1,4 @@
-module Y2020.Day11 where
+module Y2020.Day11 (someDay11) where
 
 import Control.Applicative ((<|>))
 import Control.Monad (join)
@@ -10,7 +10,7 @@ import Data.Void (Void)
 import Text.Megaparsec (Parsec, parse, sepEndBy, some)
 import Text.Megaparsec.Char (char, eol)
 
-import qualified Data.Vector as Vec
+import Data.Vector qualified as Vec
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day11Input)
@@ -103,11 +103,6 @@ sumOccupiedSeat :: [Seat] -> Int
 sumOccupiedSeat = length . filter (== OccupiedSeat)
 
 
-safeHead :: [a] -> Maybe a
-safeHead [] = Nothing
-safeHead (x : _) = Just x
-
-
 diagonalSeats :: Int -> Int -> Int -> Int -> Vector (Vector Seat) -> [Seat]
 diagonalSeats stepX stepY x y xs =
     mapUntilFirstNothing
@@ -157,7 +152,7 @@ data Seat
     = NoSeat
     | EmptySeat
     | OccupiedSeat
-    deriving (Eq)
+    deriving stock (Eq)
 
 
 instance Show Seat where
@@ -189,14 +184,6 @@ emptySeatP = char 'L' $> EmptySeat
 
 takenSeatP :: Parser Seat
 takenSeatP = char '#' $> OccupiedSeat
-
-
-adjustV :: Int -> (a -> a) -> Vector a -> Vector a
-adjustV i f = Vec.imap mapFn
-  where
-    mapFn i' x
-        | i' == i = f x
-        | otherwise = x
 
 
 type Parser = Parsec Void String

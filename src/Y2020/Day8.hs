@@ -1,8 +1,4 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE TemplateHaskell #-}
-
-module Y2020.Day8 where
+module Y2020.Day8 (someDay8) where
 
 import Data.Bifunctor (first)
 import Data.Maybe (mapMaybe)
@@ -10,8 +6,9 @@ import Data.Set (Set)
 import Data.Vector (Vector, (!?))
 import Text.Read (readMaybe)
 
-import qualified Data.Set as S
-import qualified Data.Vector as Vec
+import Data.List.NonEmpty qualified as NonEmpty
+import Data.Set qualified as S
+import Data.Vector qualified as Vec
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day8Input)
@@ -49,7 +46,8 @@ day8Task2 = pure $ computeTask2 parsedInput
 
 computeTask2 :: Program -> Int
 computeTask2 input =
-    head
+    maybe (-1) NonEmpty.head
+        $ NonEmpty.nonEmpty
         $ mapMaybe
             ( runProgramUntilTermination 0 mempty 0
                 . (\(i, program) -> mapAtIndex i toggleJmpNop program)
@@ -70,7 +68,7 @@ data Instruction
     = Nop Int
     | Acc Int
     | Jmp Int
-    deriving (Show)
+    deriving stock (Show)
 
 
 runProgram :: ProgramPointer -> Events -> Accumulator -> Program -> Int

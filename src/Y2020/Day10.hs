@@ -1,8 +1,8 @@
-module Y2020.Day10 where
+module Y2020.Day10 (someDay10) where
 
 import Data.Sequence (Seq (..), (<|))
 
-import qualified Data.Sequence as Seq
+import Data.Sequence qualified as Seq
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day10Input)

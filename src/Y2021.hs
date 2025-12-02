@@ -3,19 +3,19 @@ module Y2021
     ) where
 
 import Args (Selection)
-import Y2021.Day1
-import Y2021.Day10
-import Y2021.Day11
-import Y2021.Day12
-import Y2021.Day2
-import Y2021.Day3
-import Y2021.Day4
-import Y2021.Day5
-import Y2021.Day6
-import Y2021.Day7
-import Y2021.Day8
-import Y2021.Day9
-import Year
+import Y2021.Day1 (someDay1)
+import Y2021.Day10 (someDay10)
+import Y2021.Day11 (someDay11)
+import Y2021.Day12 (someDay12)
+import Y2021.Day2 (someDay2)
+import Y2021.Day3 (someDay3)
+import Y2021.Day4 (someDay4)
+import Y2021.Day5 (someDay5)
+import Y2021.Day6 (someDay6)
+import Y2021.Day7 (someDay7)
+import Y2021.Day8 (someDay8)
+import Y2021.Day9 (someDay9)
+import Year (runYear)
 
 
 y2021 :: Selection -> IO ()

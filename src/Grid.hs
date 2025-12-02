@@ -12,7 +12,7 @@ module Grid
 import Data.Vector.Generic (Vector, (!?))
 import Prelude hiding (lookup, map)
 
-import qualified Data.Vector.Generic as V
+import Data.Vector.Generic qualified as V
 
 
 newtype Grid v a = Grid {getGrid :: v (v a)}

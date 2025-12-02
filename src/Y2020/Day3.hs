@@ -1,4 +1,6 @@
-module Y2020.Day3 where
+module Y2020.Day3 (someDay3) where
+
+import Data.List.NonEmpty qualified as NonEmpty
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day3Input)
@@ -53,7 +55,7 @@ slope (stepX, stepY) forest = uncurry findTree <$> take rows slopePlan
   where
     slopePlan = iterate (\(y, x) -> (y + stepX, x + stepY)) (0, 0)
     rows = length forest `div` stepY
-    width = length (head forest)
+    width = length $ maybe [] NonEmpty.head $ NonEmpty.nonEmpty forest
     findTree y x = (forest !! x) !! (y `mod` width)
 
 

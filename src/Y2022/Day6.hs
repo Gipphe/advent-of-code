@@ -7,7 +7,7 @@ module Y2022.Day6
 
 import Data.Containers.ListUtils (nubIntOn)
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Util (trim)
 import Y2022.Input (day6Input)
 

@@ -10,9 +10,9 @@ import Data.List (find)
 import Data.Map.Strict (Map)
 import Data.Maybe (fromJust)
 
-import qualified Data.Map.Strict as M
+import Data.Map.Strict qualified as M
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Y2022.Input (day3Input)
 
 
@@ -55,7 +55,7 @@ readRucksack s =
 
 
 data Side = L | R
-    deriving (Eq, Show)
+    deriving stock (Eq, Show)
 
 
 searchRucksack :: Map Char Side -> Rucksack -> Char

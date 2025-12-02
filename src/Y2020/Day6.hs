@@ -1,4 +1,4 @@
-module Y2020.Day6 where
+module Y2020.Day6 (someDay6) where
 
 import Data.List (group, nub, sort)
 

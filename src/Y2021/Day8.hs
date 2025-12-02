@@ -22,8 +22,8 @@ import Text.Megaparsec
     )
 import Text.Megaparsec.Char (char, space)
 
-import qualified Data.Map.Lazy as M
-import qualified Data.Set as S
+import Data.Map.Lazy qualified as M
+import Data.Set qualified as S
 
 import Day (SomeDay (..), Task, runTask)
 import Util (digitsToDecimal)
@@ -117,7 +117,7 @@ data Message = Message
     { messageKey :: [Series]
     , messageMessage :: [Series]
     }
-    deriving (Show)
+    deriving stock (Show)
 
 
 data Seg
@@ -128,11 +128,11 @@ data Seg
     | E
     | F
     | G
-    deriving (Eq, Ord, Show)
+    deriving stock (Eq, Ord, Show)
 
 
 newtype Series = Series {getSeries :: Set Seg}
-    deriving (Eq, Ord, Show)
+    deriving stock (Eq, Ord, Show)
 
 
 parseInput :: String -> [Message]
@@ -146,7 +146,7 @@ messagesP = sepEndBy1 messageP (char '\n')
 messageP :: Parser Message
 messageP = do
     messageKey <- someSegsP
-    char '|'
+    _ <- char '|'
     space
     messageMessage <- someSegsP
     pure $ Message {messageKey, messageMessage}

@@ -5,14 +5,16 @@ module Y2022.Day7
     , input
     ) where
 
-import Data.Functor.Identity (Identity (..))
+import Data.Functor.Identity (Identity (Identity), runIdentity)
 import Data.List (isPrefixOf, sort)
+import Data.List.NonEmpty (nonEmpty)
 import Data.Map.Strict (Map)
-import Data.Sequence (Seq (..), (|>))
+import Data.Sequence (Seq (Empty, (:<|), (:|>)), (|>))
 
-import qualified Data.Map.Strict as M
+import Data.List.NonEmpty qualified as NonEmpty
+import Data.Map.Strict qualified as M
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Util (split)
 import Y2022.Input (day7Input)
 
@@ -21,7 +23,8 @@ input :: Dir
 input =
     buildFileTree
         . parseInput
-        . tail
+        . maybe [] NonEmpty.tail
+        . nonEmpty
         . filter (not . ("dir " `isPrefixOf`))
         . filter (not . ("$ ls" `isPrefixOf`))
         . lines
@@ -53,7 +56,7 @@ computeTask1 =
 
 computeTask2 :: Dir -> Int
 computeTask2 x =
-    head . sort . fmap dirSize
+    maybe (-1) NonEmpty.head . nonEmpty . sort . fmap dirSize
         $ findWithSizeOn
             (> minimumSpaceToFreeUp)
             dirs
@@ -87,7 +90,7 @@ cdDown path folder = path |> folder
 
 
 data FileWithPath = FileWithPath Path String Int
-    deriving (Show)
+    deriving stock (Show)
 
 
 parseFileWithPath :: Path -> String -> FileWithPath
@@ -179,20 +182,20 @@ data Dir = Dir
     , dirSize :: Int
     , dirItems :: Map String Item
     }
-    deriving (Show)
+    deriving stock (Show)
 
 
 data File = File
     { fileName :: String
     , fileSize :: Int
     }
-    deriving (Show)
+    deriving stock (Show)
 
 
 data Item
     = ItemDir Dir
     | ItemFile File
-    deriving (Show)
+    deriving stock (Show)
 
 
 capacity :: Int

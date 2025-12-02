@@ -10,9 +10,10 @@ import Data.List (transpose)
 import Data.Maybe (mapMaybe)
 import Data.Vector (Vector)
 
-import qualified Data.Vector as V
+import Data.List.NonEmpty qualified as NonEmpty
+import Data.Vector qualified as V
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Util (headMaybe, split, splitOnDoubleNewline)
 import Y2022.Input (day5Input)
 
@@ -139,7 +140,7 @@ pushStack x = Stack . (x :) . getStack
 
 peekStack :: Stack -> Maybe Crate
 peekStack (Stack []) = Nothing
-peekStack (Stack xs) = Just $ head xs
+peekStack (Stack xs) = NonEmpty.head <$> NonEmpty.nonEmpty xs
 
 
 popStack :: Stack -> Stack

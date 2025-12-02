@@ -1,11 +1,11 @@
-module Y2020.Day9 where
+module Y2020.Day9 (someDay9) where
 
 import Data.Maybe (fromMaybe)
 import Data.Vector (Vector, (!?))
 import Text.Read (readMaybe)
 
-import qualified Data.Set as S
-import qualified Data.Vector as Vec
+import Data.Set qualified as S
+import Data.Vector qualified as Vec
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day9Input)
@@ -38,7 +38,9 @@ day9Task1 = pure $ computeTask1 parsedInput
 
 
 computeTask1 :: Vector Int -> Int
-computeTask1 = either error id . check lim (lim + 1) where lim = 25
+computeTask1 = either error id . check lim (lim + 1)
+  where
+    lim = 25
 
 
 day9Task2 :: Task 2 Int

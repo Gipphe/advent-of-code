@@ -10,6 +10,8 @@ module Y2021.Day6
 import Control.Arrow ((&&&))
 import Data.List (group, sort)
 
+import Data.List.NonEmpty qualified as NonEmpty
+
 import Day (SomeDay (..), Task, runTask)
 import Util (split)
 import Y2021.Input (day6Input)
@@ -56,7 +58,7 @@ genFish fs =
 
 input :: [FishGroup]
 input =
-    fmap (uncurry FishGroup . (head &&& length))
+    fmap (uncurry FishGroup . ((maybe undefined NonEmpty.head . NonEmpty.nonEmpty) &&& length))
         . group
         . sort
         . fmap read
@@ -68,4 +70,4 @@ data FishGroup = FishGroup
     { lifetime :: {-# UNPACK #-} !Int
     , numFish :: {-# UNPACK #-} !Int
     }
-    deriving (Eq, Ord)
+    deriving stock (Eq, Ord)

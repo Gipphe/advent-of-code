@@ -7,14 +7,14 @@ import Data.List (intersperse)
 import Data.Map.Strict (Map)
 import System.Environment (getArgs)
 
-import qualified Data.Map.Strict as M
-import qualified Data.Set as S
+import Data.Map.Strict qualified as M
+import Data.Set qualified as S
 
 import Args (Selection, daySelection, evalSelection, parseArgs, yearSelection)
-import Y2020
-import Y2021
-import Y2022
-import Y2023
+import Y2020 (y2020)
+import Y2021 (y2021)
+import Y2022 (y2022)
+import Y2023 (y2023)
 
 
 main :: IO ()

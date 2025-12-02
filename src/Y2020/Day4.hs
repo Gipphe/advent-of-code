@@ -1,7 +1,7 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-module Y2020.Day4 where
+module Y2020.Day4 (someDay4) where
 
 import Control.Applicative (Alternative, (<|>))
 import Control.Monad ((<=<))
@@ -51,7 +51,7 @@ instance (Alternative m, Monoid (m String)) => Monoid (Passport m) where
     mempty = Passport mempty mempty mempty mempty mempty mempty mempty mempty
 
 
-deriving instance (Show (m String)) => Show (Passport m)
+deriving stock instance (Show (m String)) => Show (Passport m)
 
 
 validatePassport :: Passport Maybe -> Maybe (Passport Identity)
@@ -113,7 +113,7 @@ validateHarder p = do
 
 
 data Field = Field Tag String
-    deriving (Show)
+    deriving stock (Show)
 
 
 data Tag
@@ -125,7 +125,7 @@ data Tag
     | ECL
     | PID
     | CID
-    deriving (Show)
+    deriving stock (Show)
 
 
 someDay4 :: SomeDay

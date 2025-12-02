@@ -1,4 +1,4 @@
-module Y2020.Day14 where
+module Y2020.Day14 (someDay14) where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
@@ -11,7 +11,7 @@ import Data.Void (Void)
 import Text.Megaparsec (Parsec, count, errorBundlePretty, parse, sepEndBy, some)
 import Text.Megaparsec.Char (char, digitChar, eol, string)
 
-import qualified Data.Set as S
+import Data.Set qualified as S
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day14Input)
@@ -96,11 +96,6 @@ maybeZero Zero = '0'
 maybeZero _ = '1'
 
 
-isX :: TriBit -> Bool
-isX X = True
-isX _ = False
-
-
 parseInstructions :: String -> Either String [Instr]
 parseInstructions = first errorBundlePretty . parse instrsP ""
 
@@ -134,10 +129,6 @@ bitP :: Parser TriBit
 bitP = char '1' $> One <|> char '0' $> Zero <|> char 'X' $> X
 
 
-bitChar :: Parser Char
-bitChar = char '1' <|> char '0'
-
-
 data Instr
     = NewBitMask !BitMask
     | WriteBits !Int !Int
@@ -147,7 +138,7 @@ type BitMask = [TriBit]
 
 
 data TriBit = One | Zero | X
-    deriving (Eq)
+    deriving stock (Eq)
 
 
 toDec :: String -> Int

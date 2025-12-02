@@ -1,4 +1,4 @@
-module Y2020.Day5 where
+module Y2020.Day5 (someDay5) where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
@@ -79,17 +79,13 @@ getSeatID :: Seat -> Int
 getSeatID (Seat _ (Row row) (Column column)) = row * 8 + column
 
 
-data Seat = Seat
-    { seatDesignation :: String
-    , seatRow :: Row
-    , seatColumn :: Column
-    }
+data Seat = Seat String Row Column
 
 
-newtype Row = Row {getRow :: Int}
+newtype Row = Row Int
 
 
-newtype Column = Column {getColumn :: Int}
+newtype Column = Column Int
 
 
 type Parser = Parsec Void String

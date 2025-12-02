@@ -12,9 +12,12 @@ import Control.Applicative (asum)
 import Data.Bifunctor (Bifunctor (bimap))
 import Data.Char (isDigit)
 import Data.List (isPrefixOf)
+import Data.List.NonEmpty (NonEmpty ((:|)), nonEmpty)
 import Data.Maybe (maybeToList)
 
-import Day (SomeDay (..), Task, runTask)
+import Data.List.NonEmpty qualified as NonEmpty
+
+import Day (SomeDay (SomeDay), Task, runTask)
 import Util (trim)
 import Y2023.Input (day1Input)
 
@@ -56,12 +59,16 @@ computeTask2 xs = foldl' (+) 0 $ read . uncurry (<>) . bimap maybeToList maybeTo
   where
     go :: (Maybe Char, Maybe Char) -> String -> (Maybe Char, Maybe Char)
     go fl "" = fl
-    go fl s
-        | isDigit (head s) = go (firstLast fl (head s)) (tail s)
-        | couldBeAWord s = case parseDigit s of
-            Just (i, rest) -> go (firstLast fl i) rest
-            Nothing -> go fl (tail s)
-        | otherwise = go fl (tail s)
+    go fl s = case nonEmpty s of
+        Nothing -> fl
+        Just (x :| rest) ->
+            if
+                | isDigit x -> go (firstLast fl x) rest
+                | couldBeAWord s -> case parseDigit s of
+                    Just (i, rest') -> go (firstLast fl i) rest'
+                    Nothing -> go fl rest
+                | otherwise -> go fl rest
+
     firstLast :: (Maybe Char, Maybe Char) -> Char -> (Maybe Char, Maybe Char)
     firstLast (Nothing, Nothing) c = (Just c, Just c)
     firstLast (Nothing, l) c = (Just c, l)
@@ -78,7 +85,7 @@ parseDigit s = asum $ go <$> digits
   where
     go (digit, i) =
         if digit `isPrefixOf` s then -- Instead of returning `drop (length digit) s`, we return `tail s` to catch edge cases like `eightwo`.
-            Just (i, tail s)
+            Just (i, maybe [] NonEmpty.tail $ nonEmpty s)
         else
             Nothing
 

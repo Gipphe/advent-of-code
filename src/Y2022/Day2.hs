@@ -5,7 +5,7 @@ module Y2022.Day2
     , input
     ) where
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Y2022.Input (day2Input)
 
 
@@ -59,7 +59,7 @@ sumResult (Result _ mine result) = handPoints mine + outcomePoints result
 
 
 data Hand = Rock | Paper | Scissors
-    deriving (Eq)
+    deriving stock (Eq)
 
 
 getBeatingHand :: Hand -> Hand

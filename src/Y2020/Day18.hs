@@ -1,4 +1,4 @@
-module Y2020.Day18 where
+module Y2020.Day18 (someDay18) where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)

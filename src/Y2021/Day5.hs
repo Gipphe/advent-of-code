@@ -11,7 +11,7 @@ import Data.Void (Void)
 import Text.Megaparsec (errorBundlePretty, parse, sepEndBy1, some)
 import Text.Megaparsec.Char (char, digitChar, string)
 
-import qualified Data.Map.Strict as M
+import Data.Map.Strict qualified as M
 
 import Day (SomeDay (..), Task, runTask)
 import Y2021.Input (day5Input)
@@ -54,7 +54,7 @@ input = parseInput day5Input
 
 
 data Point = Point {-# UNPACK #-} !Int {-# UNPACK #-} !Int
-    deriving (Eq, Ord)
+    deriving stock (Eq, Ord)
 
 
 instance Show Point where
@@ -62,7 +62,7 @@ instance Show Point where
 
 
 data Line = Line {-# UNPACK #-} !Point {-# UNPACK #-} !Point
-    deriving (Eq, Ord)
+    deriving stock (Eq, Ord)
 
 
 instance Show Line where
@@ -87,7 +87,7 @@ enumerateLineAndDiags (Line (Point x1 y1) (Point x2 y2))
 
 
 newtype Field = Field {unField :: [Line]}
-    deriving (Eq, Ord)
+    deriving stock (Eq, Ord)
 
 
 parseInput :: String -> Field

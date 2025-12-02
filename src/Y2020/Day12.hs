@@ -1,4 +1,4 @@
-module Y2020.Day12 where
+module Y2020.Day12 (someDay12) where
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day12Input)
@@ -114,24 +114,25 @@ enumDown n x
     | otherwise = enumDown (n - 1) (pred x)
 
 
-data Waypoint = Waypoint
-    { waypointPos :: Pos
-    , waypointBoatPos :: Pos
-    }
+data Waypoint = Waypoint Pos Pos
+
+
+waypointBoatPos :: Waypoint -> Pos
+waypointBoatPos (Waypoint _ x) = x
 
 
 data Boat = Boat
     { boatDir :: Direction
     , boatPos :: Pos
     }
-    deriving (Show)
+    deriving stock (Show)
 
 
 data Pos = Pos
     { posX :: Int
     , posY :: Int
     }
-    deriving (Eq, Ord, Show)
+    deriving stock (Eq, Ord, Show)
 
 
 instance Semigroup Pos where
@@ -143,7 +144,7 @@ instance Monoid Pos where
 
 
 data Turn = TurnL | TurnR
-    deriving (Show)
+    deriving stock (Show)
 
 
 data Direction
@@ -151,7 +152,7 @@ data Direction
     | East
     | South
     | West
-    deriving (Bounded, Enum, Eq, Ord, Show)
+    deriving stock (Bounded, Enum, Eq, Ord, Show)
 
 
 instance Semigroup Direction where
@@ -162,7 +163,7 @@ data Action
     = MoveDir Direction Int
     | Turn Turn Int
     | Forward Int
-    deriving (Show)
+    deriving stock (Show)
 
 
 parseAction :: String -> Action

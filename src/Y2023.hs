@@ -4,8 +4,8 @@ module Y2023
 where
 
 import Args (Selection)
-import Y2023.Day1
-import Year
+import Y2023.Day1 (someDay1)
+import Year (runYear)
 
 
 y2023 :: Selection -> IO ()

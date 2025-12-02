@@ -1,4 +1,4 @@
-module Y2020.Day16 where
+module Y2020.Day16 (someDay16) where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
@@ -17,7 +17,8 @@ import Text.Megaparsec
     )
 import Text.Megaparsec.Char (char, digitChar, eol, letterChar, string)
 
-import qualified Data.Map.Strict as M
+import Data.List.NonEmpty qualified as NonEmpty
+import Data.Map.Strict qualified as M
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Util (splitOnDoubleNewline)
@@ -142,12 +143,12 @@ parseRules = first errorBundlePretty . parse rulesP ""
 
 parseTicket :: String -> Either String Ticket
 parseTicket =
-    first errorBundlePretty . parse ticketP "" . unlines . tail . lines
+    first errorBundlePretty . parse ticketP "" . unlines . maybe [] NonEmpty.tail . NonEmpty.nonEmpty . lines
 
 
 parseOtherTickets :: String -> Either String [Ticket]
 parseOtherTickets =
-    first errorBundlePretty . parse ticketsP "" . unlines . tail . lines
+    first errorBundlePretty . parse ticketsP "" . unlines . maybe [] NonEmpty.tail . NonEmpty.nonEmpty . lines
 
 
 rulesP :: Parser [Rule]
@@ -185,15 +186,6 @@ data Game = Game
     }
 
 
-type AnnotatedTicket = [(String, Int)]
-
-
-type TicketFieldName = String
-
-
-type PotentialAnnotatedTicket = [([TicketFieldName], Int)]
-
-
 type Ticket = [TicketFieldValue]
 
 
@@ -224,7 +216,3 @@ data RuleRange = RuleRange
 
 
 type Parser = Parsec Void String
-
-
-matchesAny :: (Foldable t, Monoid m) => t (a -> m) -> a -> m
-matchesAny fs x = foldl' (\acc f -> acc <> f x) mempty fs

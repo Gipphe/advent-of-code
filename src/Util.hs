@@ -20,6 +20,8 @@ import Data.Char (isSpace)
 import Data.List (dropWhileEnd, sort)
 import Debug.Trace (trace)
 
+import Data.List.NonEmpty qualified as NonEmpty
+
 
 splitOnDoubleNewline :: String -> [String]
 splitOnDoubleNewline = go []
@@ -182,6 +184,4 @@ traceShowLabelId label a = trace (label <> show a) a
 
 
 headMaybe :: [a] -> Maybe a
-headMaybe xs
-    | null xs = Nothing
-    | otherwise = Just (head xs)
+headMaybe = fmap NonEmpty.head . NonEmpty.nonEmpty

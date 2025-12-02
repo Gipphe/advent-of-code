@@ -1,8 +1,9 @@
-module Y2020.Day19 where
+module Y2020.Day19 (someDay19) where
 
 import Control.Applicative ((<|>))
 import Data.IntMap.Lazy (IntMap)
 import Data.List (intercalate)
+import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.Maybe (fromMaybe)
 import Data.Void (Void)
 import Text.Megaparsec
@@ -17,7 +18,8 @@ import Text.Megaparsec
     )
 import Text.Megaparsec.Char (char, digitChar, eol, letterChar, string)
 
-import qualified Data.IntMap.Lazy as M
+import Data.IntMap.Lazy qualified as M
+import Data.List.NonEmpty qualified as NonEmpty
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Util (splitOnDoubleNewline)
@@ -66,7 +68,9 @@ matchesRule m i s = ("" `elem`) $ stripRule m i s
 stripRule :: IntMap Rule -> Int -> String -> [String]
 stripRule _ _ "" = []
 stripRule m index s = case rule of
-    Lit c -> if head s == c then [tail s] else []
+    Lit c -> case NonEmpty.nonEmpty s of
+        Just (h :| r) | h == c -> [r]
+        _ -> []
     Rule (Or ors) -> foldMap (stripRuleSeq s) ors
   where
     rule =
@@ -81,7 +85,7 @@ stripRule m index s = case rule of
 data Rule
     = Rule Or
     | Lit Char
-    deriving (Eq)
+    deriving stock (Eq)
 
 
 instance Show Rule where
@@ -91,7 +95,7 @@ instance Show Rule where
 
 
 newtype Or = Or [Seq]
-    deriving (Eq)
+    deriving stock (Eq)
 
 
 instance Show Or where
@@ -99,7 +103,7 @@ instance Show Or where
 
 
 newtype Seq = Seq [Int]
-    deriving (Eq)
+    deriving stock (Eq)
 
 
 instance Show Seq where
@@ -110,7 +114,7 @@ data Game = Game
     { rules :: [(Int, Rule)]
     , messages :: [String]
     }
-    deriving (Show)
+    deriving stock (Show)
 
 
 parsedInput :: Game

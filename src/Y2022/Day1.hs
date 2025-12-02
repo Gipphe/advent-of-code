@@ -6,9 +6,9 @@ module Y2022.Day1
     ) where
 
 import Data.List (sort)
-import Data.Ord (Down (..))
+import Data.Ord (Down (Down, getDown))
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Util (splitOnDoubleNewline)
 import Y2022.Input (day1Input)
 

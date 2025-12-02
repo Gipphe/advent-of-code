@@ -1,4 +1,4 @@
-module Y2020.Day7 where
+module Y2020.Day7 (someDay7) where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
@@ -11,8 +11,8 @@ import Text.Megaparsec (Parsec, optional, parse, sepBy, sepEndBy, some)
 import Text.Megaparsec.Char (char, digitChar, eol, letterChar, string)
 import Text.Read (readMaybe)
 
-import qualified Data.Map.Strict as M
-import qualified Data.Set as S
+import Data.Map.Strict qualified as M
+import Data.Set qualified as S
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Y2020.Input (day7Input)
@@ -69,7 +69,7 @@ sumBags bagRules bagQuantities
 
 
 sumBagQuantity :: BagRules -> BagQuantity -> Int
-sumBagQuantity bagRules (BagQuantity !n !bag) =
+sumBagQuantity bagRules (BagQuantity n bag) =
     maybe 0 ((n *) . (+ 1) . sumBags bagRules) $ M.lookup bag bagRules
 
 
@@ -94,11 +94,11 @@ data BagQuantity = BagQuantity
     { bagQuantityQuantity :: Int
     , bagQuantityBag :: Bag
     }
-    deriving (Eq, Ord, Show)
+    deriving stock (Eq, Ord, Show)
 
 
 data Bag = Bag Adjective Color
-    deriving (Eq, Ord, Show)
+    deriving stock (Eq, Ord, Show)
 
 
 type Adjective = Int
@@ -106,7 +106,7 @@ type Color = Int
 
 
 shinyGoldBag :: Bag
-shinyGoldBag = Bag (hash "shiny") (hash "gold")
+shinyGoldBag = Bag (hash @String "shiny") (hash @String "gold")
 
 
 parseBagRules :: String -> Either String BagRules

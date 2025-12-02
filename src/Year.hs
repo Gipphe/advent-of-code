@@ -5,8 +5,8 @@ module Year
 import Data.List (intersperse)
 import Data.Time.Clock.POSIX (getPOSIXTime)
 
-import qualified Data.Map.Strict as M
-import qualified Data.Set as S
+import Data.Map.Strict qualified as M
+import Data.Set qualified as S
 
 import Args (Selection, evalSelection)
 import Day (SomeDay, runSomeDay, someDayNumber)

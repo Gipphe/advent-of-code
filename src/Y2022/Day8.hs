@@ -6,13 +6,13 @@ module Y2022.Day8
     ) where
 
 import Data.List (intercalate, singleton)
-import Data.Monoid (Product (..), Sum (..))
-import Data.Semigroup (Max (..))
+import Data.Monoid (Product (Product), Sum (Sum), getProduct, getSum)
+import Data.Semigroup (Max (Max), getMax)
 import Data.Vector (Vector)
 
-import qualified Data.Vector as V
+import Data.Vector qualified as V
 
-import Day (Day, SomeDay (..), Task, runTask)
+import Day (Day, SomeDay (SomeDay), Task, runTask)
 import Y2022.Input (day8Input)
 
 
@@ -219,7 +219,7 @@ data Pos = Pos
     { y :: Int
     , x :: Int
     }
-    deriving (Eq, Ord)
+    deriving stock (Eq, Ord)
 
 
 instance Show Pos where

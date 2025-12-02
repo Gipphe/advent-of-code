@@ -1,4 +1,8 @@
-module Types where
+module Types
+    ( arePointsAdjacent
+    , Point (..)
+    , NewlineList (..)
+    ) where
 
 import Data.List (intercalate)
 
@@ -7,7 +11,7 @@ data Point = Point
     { py :: {-# UNPACK #-} !Int
     , px :: {-# UNPACK #-} !Int
     }
-    deriving (Eq, Ord, Show)
+    deriving stock (Eq, Ord, Show)
 
 
 arePointsAdjacent :: Point -> Point -> Bool

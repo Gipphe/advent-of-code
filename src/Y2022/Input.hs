@@ -1,6 +1,18 @@
-{-# LANGUAGE TemplateHaskell #-}
-
-module Y2022.Input where
+module Y2022.Input
+    ( day1Input
+    , day2Input
+    , day3Input
+    , day3ExampleInput
+    , day4Input
+    , day4ExampleInput
+    , day5Input
+    , day5ExampleInput
+    , day6Input
+    , day7Input
+    , day7ExampleInput
+    , day8Input
+    , day8ExampleInput
+    ) where
 
 import Data.FileEmbed (embedStringFile)
 

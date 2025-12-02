@@ -9,8 +9,8 @@ module Y2021.Day11
 import Data.Char (digitToInt)
 import Data.Map.Strict (Map)
 
-import qualified Data.Map.Strict as M
-import qualified Data.Set as S
+import Data.Map.Strict qualified as M
+import Data.Set qualified as S
 
 import Day (SomeDay (..), Task, runTask)
 import Types (Point (..))

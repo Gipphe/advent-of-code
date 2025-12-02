@@ -18,7 +18,7 @@ import Grid (Grid)
 import Types (Point (..), arePointsAdjacent)
 import Y2021.Input (day9Input)
 
-import qualified Grid as G
+import Grid qualified as G
 
 
 someDay9 :: SomeDay

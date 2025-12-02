@@ -1,7 +1,9 @@
-module Y2020.Day13 where
+module Y2020.Day13 (someDay13) where
 
 import Data.List (find, sortOn)
 import Data.Maybe (catMaybes, fromJust, mapMaybe)
+
+import Data.List.NonEmpty qualified as NonEmpty
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Util (split)
@@ -40,9 +42,10 @@ computeTask1 :: (Int, [Maybe Int]) -> Int
 computeTask1 (target, times) =
     uncurry (*)
         . fmap (subtract target)
-        . head
+        . maybe (-1, -1) NonEmpty.head
+        . NonEmpty.nonEmpty
         . sortOn snd
-        $ fmap head
+        $ fmap (maybe (-1) NonEmpty.head . NonEmpty.nonEmpty)
             . omitTooEarlyTimes
             . iterateTime
             <$> catMaybes times

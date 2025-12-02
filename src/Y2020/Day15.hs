@@ -1,15 +1,12 @@
-module Y2020.Day15 where
+module Y2020.Day15 (someDay15) where
 
-import Control.DeepSeq (force)
 import Control.Monad.ST (ST, runST)
 import Data.Foldable (foldlM, toList)
-import Data.IntMap (IntMap)
 import Data.Sequence (Seq (..))
 import Data.Vector.Unboxed.Mutable (MVector)
 
-import qualified Data.IntMap.Strict as M
-import qualified Data.Sequence as Seq
-import qualified Data.Vector.Unboxed.Mutable as V
+import Data.Sequence qualified as Seq
+import Data.Vector.Unboxed.Mutable qualified as V
 
 import Day (Day, SomeDay (..), Task, runTask)
 import Util (split)
@@ -41,12 +38,8 @@ day15Task2 :: Task 2 Int
 day15Task2 = pure $ computeTask2 parsedInput
 
 
----------
-
 -- * Work
 
-
----------
 
 computeTask1 :: Seq Int -> Int
 computeTask1 = computeV 2020
@@ -71,38 +64,8 @@ stepV vector num counter = do
     if lastCount == 0 then pure 0 else pure $ counter - lastCount
 
 
--- | Previous solution
-compute :: Int -> [Int] -> Int
-compute _ [] = error "No numbers"
-compute limit xs' =
-    step limit startTurn x'
-        $ M.fromList
-        $ fmap (fmap pure)
-        $ zip
-            xs'
-            [1 .. length xs']
-  where
-    startTurn = length xs' + 1
-    x' = last xs'
-
-
-step :: Int -> Int -> Int -> IntMap [Int] -> Int
-step limit !currentTurn !x !m
-    | currentTurn <= limit = step limit (currentTurn + 1) newNumber m'
-    | otherwise = x
-  where
-    newNumber = maybe 0 handleNewNumber $ M.lookup x m
-    m' = force $ M.insertWith (<>) newNumber [currentTurn] m
-    handleNewNumber (lastTurn : turnBefore : _) = lastTurn - turnBefore
-    handleNewNumber _ = 0
-
-
-----------
-
 -- * Input
 
-
-----------
 
 parseInput :: String -> Seq Int
 parseInput = Seq.fromList . fmap read . split ','
