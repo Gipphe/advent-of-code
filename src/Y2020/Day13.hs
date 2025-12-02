@@ -1,4 +1,9 @@
-module Y2020.Day13 (someDay13) where
+module Y2020.Day13
+    ( someDay13
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Data.List (find, sortOn)
 import Data.Maybe (catMaybes, fromJust, mapMaybe)

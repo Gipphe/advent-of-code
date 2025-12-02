@@ -1,7 +1,12 @@
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-module Y2020.Day4 (someDay4) where
+module Y2020.Day4
+    ( someDay4
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Control.Applicative (Alternative, (<|>))
 import Control.Monad ((<=<))

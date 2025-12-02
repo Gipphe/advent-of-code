@@ -1,4 +1,9 @@
-module Y2020.Day16 (someDay16) where
+module Y2020.Day16
+    ( someDay16
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)

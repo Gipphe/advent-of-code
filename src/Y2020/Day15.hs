@@ -1,4 +1,9 @@
-module Y2020.Day15 (someDay15) where
+module Y2020.Day15
+    ( someDay15
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Control.Monad.ST (ST, runST)
 import Data.Foldable (foldlM, toList)

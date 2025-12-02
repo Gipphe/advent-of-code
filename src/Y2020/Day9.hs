@@ -1,4 +1,9 @@
-module Y2020.Day9 (someDay9) where
+module Y2020.Day9
+    ( someDay9
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Data.Maybe (fromMaybe)
 import Data.Vector (Vector, (!?))

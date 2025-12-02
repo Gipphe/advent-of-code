@@ -1,4 +1,9 @@
-module Y2020.Day8 (someDay8) where
+module Y2020.Day8
+    ( someDay8
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Data.Bifunctor (first)
 import Data.Maybe (mapMaybe)

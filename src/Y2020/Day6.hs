@@ -1,4 +1,9 @@
-module Y2020.Day6 (someDay6) where
+module Y2020.Day6
+    ( someDay6
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Data.List (group, nub, sort)
 

@@ -1,4 +1,9 @@
-module Y2020.Day2 (someDay2) where
+module Y2020.Day2
+    ( someDay2
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Data.Bifunctor (first)
 import Data.Vector (Vector, (!?))

@@ -1,4 +1,9 @@
-module Y2020.Day10 (someDay10) where
+module Y2020.Day10
+    ( someDay10
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Data.Sequence (Seq (..), (<|))
 

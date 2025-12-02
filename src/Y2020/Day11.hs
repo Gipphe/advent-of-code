@@ -1,4 +1,9 @@
-module Y2020.Day11 (someDay11) where
+module Y2020.Day11
+    ( someDay11
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Control.Applicative ((<|>))
 import Control.Monad (join)

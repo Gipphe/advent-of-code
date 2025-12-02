@@ -78,6 +78,7 @@ tests:
     main: Spec.hs
     source-dirs: test
     ghc-options:
+      - -Wno-missing-export-lists
       - -threaded
       - -rtsopts
       - -with-rtsopts=-N
@@ -92,6 +93,7 @@ benchmarks:
     main: Profile.hs
     source-dirs: profile
     ghc-options:
+      - -Wno-missing-export-lists
       - -threaded
       - -rtsopts
       - -with-rtsopts=-N

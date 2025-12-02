@@ -1,4 +1,9 @@
-module Y2020.Day19 (someDay19) where
+module Y2020.Day19
+    ( someDay19
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
 
 import Control.Applicative ((<|>))
 import Data.IntMap.Lazy (IntMap)
