@@ -12,6 +12,8 @@ module Lib.Util
     , medianOfMedians
     , traceShowLabelId
     , headMaybe
+    , seqSubsequences
+    , seqNonEmptySubsequences
     )
 where
 
@@ -19,9 +21,11 @@ import Control.Applicative (Alternative (..), (<**>))
 import Control.Arrow (second)
 import Data.Char (isSpace)
 import Data.List (dropWhileEnd, sort)
+import Data.Sequence (Seq (..))
 import Debug.Trace (trace)
 
 import Data.List.NonEmpty qualified as NonEmpty
+import Data.Sequence qualified as Seq
 
 
 splitOnDoubleNewline :: String -> [String]
@@ -186,3 +190,15 @@ traceShowLabelId label a = trace (label <> show a) a
 
 headMaybe :: [a] -> Maybe a
 headMaybe = fmap NonEmpty.head . NonEmpty.nonEmpty
+
+
+seqSubsequences :: Seq a -> Seq (Seq a)
+seqSubsequences xs = Empty <> seqNonEmptySubsequences xs
+
+
+seqNonEmptySubsequences :: Seq a -> Seq (Seq a)
+seqNonEmptySubsequences Empty = Empty
+seqNonEmptySubsequences (x :<| xs) =
+    Seq.singleton x :<| Seq.foldrWithIndex f Empty (seqNonEmptySubsequences xs)
+  where
+    f _ ys r = ys :<| (x :<| ys) :<| r
