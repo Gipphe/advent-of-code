@@ -80,6 +80,12 @@
             test.enable = true;
             test.dependencies = common.test-suite.dependencies;
           };
+          y2026 = {
+            src = ./packages/y2026;
+            library.enable = true;
+            test.enable = true;
+            test.dependencies = common.test-suite.dependencies;
+          };
         };
       };
     in
