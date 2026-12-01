@@ -1,8 +1,6 @@
-.stack-work/
-*~
-advent-of-code-2k20-profile*
-input/day*.example.txt
 dist-newstyle/
 .direnv/
 tags
 result
+input/*
+packages/*/input/*

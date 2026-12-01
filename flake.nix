@@ -2,40 +2,100 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    tricorder.url = "github:tweag/tricorder";
+    hix.url = "github:tek/hix";
   };
   outputs =
     inputs@{ nixpkgs, flake-parts, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = nixpkgs.lib.systems.flakeExposed;
-      perSystem =
-        { pkgs, ... }:
-        let
-          pkg =
-            {
-              dev ? false,
-            }:
-            pkgs.haskellPackages.developPackage {
-              root = ./.;
-              returnShellEnv = dev;
-              withHoogle = dev;
-              modifier =
-                drv:
-                pkgs.haskell.lib.addBuildTools drv (
-                  with pkgs.haskellPackages;
-                  [
-                    cabal-install
-                    fourmolu
-                    ghcid
-                    haskell-language-server
-                    hpack
-                    tasty-discover
-                  ]
-                );
-            };
-        in
-        {
-          packages.default = pkg { };
-          devShells.default = pkg { dev = true; };
+    let
+      common = import ./nix/common.nix;
+      flake = inputs.hix {
+        cabal = {
+          inherit (common)
+            license
+            dependencies
+            language
+            default-extensions
+            ghc-options
+            author
+            ;
+          copyrightYear = "2026";
+          meta = {
+            inherit (common)
+              github
+              maintainer
+              ;
+          };
         };
+        envs.dev = {
+          haskellTools =
+            ghc:
+            builtins.attrValues {
+              inherit (ghc)
+                fourmolu
+                doctest
+                tasty-discover
+                ;
+            };
+          hls.enable = true;
+          hoogle = true;
+        };
+        packages = {
+          aoc-lib = {
+            src = ./packages/aoc-lib;
+            library.enable = true;
+          };
+          y2020 = {
+            src = ./packages/y2020;
+            library.enable = true;
+            library.dependencies = [ "aoc-lib" ];
+            test.enable = true;
+            test.dependencies = common.test-suite.dependencies;
+          };
+          y2021 = {
+            src = ./packages/y2021;
+            library.enable = true;
+            library.dependencies = [ "aoc-lib" ];
+            test.enable = true;
+            test.dependencies = common.test-suite.dependencies;
+          };
+          y2022 = {
+            src = ./packages/y2022;
+            library.enable = true;
+            library.dependencies = [ "aoc-lib" ];
+            test.enable = true;
+            test.dependencies = common.test-suite.dependencies;
+          };
+          y2023 = {
+            src = ./packages/y2023;
+            library.enable = true;
+            library.dependencies = [ "aoc-lib" ];
+            test.enable = true;
+            test.dependencies = common.test-suite.dependencies;
+          };
+          y2025 = {
+            src = ./packages/y2025;
+            library.enable = true;
+            library.dependencies = [ "aoc-lib" ];
+            test.enable = true;
+            test.dependencies = common.test-suite.dependencies;
+          };
+        };
+      };
+    in
+    flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
+      inherit flake;
     };
+  nixConfig = {
+    extra-substituters = [
+      "https://cache.iog.io"
+      "https://tweag-tricorder.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ="
+      "tweag-tricorder.cachix.org-1:PbwYPJ9gF8Wns14ai0sHK3iblqFd5YUrj0zEzGsJ/wg="
+    ];
+    allow-import-from-derivation = true;
+  };
 }

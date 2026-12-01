@@ -1,0 +1,143 @@
+module Y2020.Day14
+    ( task1
+    , task2
+    , computeTask1
+    , computeTask2
+    , parsedInput
+    ) where
+
+import Control.Applicative ((<|>))
+import Data.Bifunctor (first)
+import Data.Bits (clearBit, setBit, (.&.), (.|.))
+import Data.Char (digitToInt)
+import Data.Functor (($>))
+import Data.IntMap.Strict (insert)
+import Data.Set (Set)
+import Data.Void (Void)
+import Text.Megaparsec (Parsec, count, errorBundlePretty, parse, sepEndBy, some)
+import Text.Megaparsec.Char (char, digitChar, eol, string)
+
+import Data.Set qualified as S
+
+import Y2020.Input qualified as Input
+
+
+parseInput :: String -> [Instr]
+parseInput = either error id . parseInstructions
+
+
+parsedInput :: IO [Instr]
+parsedInput = parseInput <$> Input.day14
+
+
+task1 :: IO Int
+task1 = computeTask1 <$> parsedInput
+
+
+computeTask1 :: [Instr] -> Int
+computeTask1 (NewBitMask firstBitmask : instructions) =
+    foldl' (+) 0 . snd $ foldl' go (firstBitmask, mempty) instructions
+  where
+    go (!bitmask, !res) = \case
+        NewBitMask mask -> (mask, res)
+        WriteBits addr val ->
+            (bitmask, insert addr (applyMask bitmask val) res)
+    applyMask mask v = v .&. zeroMask .|. oneMask
+      where
+        oneMask = toDec $ maybeOne <$> mask
+        zeroMask = toDec $ maybeZero <$> mask
+computeTask1 _ = error "Missing first bitmask"
+
+
+task2 :: IO Int
+task2 = computeTask2 <$> parsedInput
+
+
+computeTask2 :: [Instr] -> Int
+computeTask2 (NewBitMask firstBitmask : instructions) =
+    foldl' (+) 0 . snd $ foldl' go (firstBitmask, mempty) instructions
+  where
+    go (!bitmask, !res) = \case
+        NewBitMask mask -> (mask, res)
+        WriteBits addr val ->
+            ( bitmask
+            , foldl' (\acc key -> insert key val acc) res
+                $ maskToAddrs bitmask addr
+            )
+computeTask2 _ = error "Missing first bitmask"
+
+
+maskToAddrs :: BitMask -> Int -> Set Int
+maskToAddrs mask addr = fanOutMask 35 mask $ addr .|. oneMask
+  where
+    oneMask = toDec $ maybeOne <$> mask
+
+
+fanOutMask :: Int -> BitMask -> Int -> Set Int
+fanOutMask _ [] n = S.singleton n
+fanOutMask bitIdx (X : rest) n =
+    fanOutMask (bitIdx - 1) rest (n `setBit` bitIdx)
+        `S.union` fanOutMask (bitIdx - 1) rest (n `clearBit` bitIdx)
+fanOutMask bitIdx (_ : rest) n = fanOutMask (bitIdx - 1) rest n
+
+
+maybeOne :: TriBit -> Char
+maybeOne One = '1'
+maybeOne _ = '0'
+
+
+maybeZero :: TriBit -> Char
+maybeZero Zero = '0'
+maybeZero _ = '1'
+
+
+parseInstructions :: String -> Either String [Instr]
+parseInstructions = first errorBundlePretty . parse instrsP ""
+
+
+instrsP :: Parser [Instr]
+instrsP = sepEndBy instrP eol
+
+
+instrP :: Parser Instr
+instrP = newBitmaskP <|> writeBitsP
+
+
+newBitmaskP :: Parser Instr
+newBitmaskP = NewBitMask <$ string "mask = " <*> bitmaskP
+
+
+writeBitsP :: Parser Instr
+writeBitsP = do
+    _ <- string "mem["
+    addr <- read <$> some digitChar
+    _ <- string "] = "
+    val <- read <$> some digitChar
+    pure $ WriteBits addr val
+
+
+bitmaskP :: Parser BitMask
+bitmaskP = count 36 bitP
+
+
+bitP :: Parser TriBit
+bitP = char '1' $> One <|> char '0' $> Zero <|> char 'X' $> X
+
+
+data Instr
+    = NewBitMask !BitMask
+    | WriteBits !Int !Int
+
+
+type BitMask = [TriBit]
+
+
+data TriBit = One | Zero | X
+    deriving stock (Eq)
+
+
+toDec :: String -> Int
+toDec = foldl' (\acc x -> acc * 2 + digitToInt x) 0
+
+
+type Parser = Parsec Void String
