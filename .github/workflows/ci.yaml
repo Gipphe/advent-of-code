@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    name: Flake checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+      - run: |
+          packages="$(nix flake show --json --no-pretty 2>/dev/null | jq --raw-output '.packages.["x86_64-linux"] | keys | .[] | ".#" + .' | xargs)"
+          nix build $packages
+
+  results:
+    name: Results
+    runs-on: ubuntu-latest
+    if: always()
+    needs:
+      - check
+    steps:
+      - run: |
+          echo '${{ toJson(needs) }}' | jq -e 'all(.[]; .result == "success")'
