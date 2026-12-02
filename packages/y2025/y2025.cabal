@@ -66,6 +66,7 @@ test-suite y2025-test
   main-is: Main.hs
   other-modules:
       Y2025.Day1Spec
+      Y2025Spec
       Paths_y2025
   hs-source-dirs:
       test
