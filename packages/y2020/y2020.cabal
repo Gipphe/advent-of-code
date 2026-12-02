@@ -101,6 +101,7 @@ test-suite y2020-test
       Y2020.Day7Spec
       Y2020.Day8Spec
       Y2020.Day9Spec
+      Y2020Spec
       Paths_y2020
   hs-source-dirs:
       test
