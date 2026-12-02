@@ -86,6 +86,7 @@ test-suite y2021-test
       Y2021.Day7Spec
       Y2021.Day8Spec
       Y2021.Day9Spec
+      Y2021Spec
       Paths_y2021
   hs-source-dirs:
       test
