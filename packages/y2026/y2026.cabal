@@ -51,11 +51,56 @@ library
     , containers
     , deepseq
     , extra
-    , file-embed
     , hashable
     , megaparsec
     , parser-combinators
     , text
     , time
     , vector
+  default-language: GHC2021
+
+test-suite y2026-test
+  type: exitcode-stdio-1.0
+  main-is: Main.hs
+  other-modules:
+      Y2026
+      Paths_y2026
+  hs-source-dirs:
+      test
+  default-extensions:
+      BlockArguments
+      DataKinds
+      DeriveAnyClass
+      DerivingStrategies
+      DerivingVia
+      DuplicateRecordFields
+      FlexibleContexts
+      GADTs
+      LambdaCase
+      MultiWayIf
+      OverloadedLabels
+      OverloadedRecordDot
+      OverloadedStrings
+      StrictData
+      TemplateHaskell
+      TypeFamilies
+      ViewPatterns
+  ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      base
+    , containers
+    , deepseq
+    , extra
+    , hashable
+    , hspec
+    , megaparsec
+    , parser-combinators
+    , tasty
+    , tasty-discover
+    , tasty-hspec
+    , tasty-hunit
+    , text
+    , time
+    , vector
+    , y2026
   default-language: GHC2021
