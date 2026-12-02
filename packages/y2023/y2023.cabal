@@ -64,6 +64,7 @@ test-suite y2023-test
   type: exitcode-stdio-1.0
   main-is: Main.hs
   other-modules:
+      Y2023Spec
       Paths_y2023
   hs-source-dirs:
       test
