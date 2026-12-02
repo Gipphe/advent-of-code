@@ -47,44 +47,72 @@
           };
           y2020 = {
             src = ./packages/y2020;
-            library.enable = true;
-            library.dependencies = [ "aoc-lib" ];
+            library = {
+              enable = true;
+              dependencies = [ "aoc-lib" ];
+            };
             test.enable = true;
             test.dependencies = common.test-suite.dependencies;
           };
           y2021 = {
             src = ./packages/y2021;
-            library.enable = true;
-            library.dependencies = [ "aoc-lib" ];
-            test.enable = true;
-            test.dependencies = common.test-suite.dependencies;
+            library = {
+              enable = true;
+              dependencies = [ "aoc-lib" ];
+            };
+            test = {
+              enable = true;
+              dependencies = common.test-suite.dependencies;
+              ghc-options = [ "-Wno-prepositive-qualified-module" ];
+            };
           };
           y2022 = {
             src = ./packages/y2022;
-            library.enable = true;
-            library.dependencies = [ "aoc-lib" ];
-            test.enable = true;
-            test.dependencies = common.test-suite.dependencies;
+            library = {
+              enable = true;
+              dependencies = [ "aoc-lib" ];
+            };
+            test = {
+              enable = true;
+              dependencies = common.test-suite.dependencies;
+              ghc-options = [ "-Wno-prepositive-qualified-module" ];
+            };
           };
           y2023 = {
             src = ./packages/y2023;
-            library.enable = true;
-            library.dependencies = [ "aoc-lib" ];
-            test.enable = true;
-            test.dependencies = common.test-suite.dependencies;
+            library = {
+              enable = true;
+              dependencies = [ "aoc-lib" ];
+            };
+            test = {
+              enable = true;
+              dependencies = common.test-suite.dependencies;
+              ghc-options = [ "-Wno-prepositive-qualified-module" ];
+            };
           };
           y2025 = {
             src = ./packages/y2025;
-            library.enable = true;
-            library.dependencies = [ "aoc-lib" ];
-            test.enable = true;
-            test.dependencies = common.test-suite.dependencies;
+            library = {
+              enable = true;
+              dependencies = [ "aoc-lib" ];
+            };
+            test = {
+              enable = true;
+              dependencies = common.test-suite.dependencies;
+              ghc-options = [ "-Wno-prepositive-qualified-module" ];
+            };
           };
           y2026 = {
             src = ./packages/y2026;
-            library.enable = true;
-            test.enable = true;
-            test.dependencies = common.test-suite.dependencies;
+            library = {
+              enable = true;
+              dependencies = [ "aoc-lib" ];
+            };
+            test = {
+              enable = true;
+              dependencies = common.test-suite.dependencies;
+              ghc-options = [ "-Wno-prepositive-qualified-module" ];
+            };
           };
         };
       };
