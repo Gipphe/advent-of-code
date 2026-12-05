@@ -23,6 +23,7 @@ library
   exposed-modules:
       Y2026.Day1
       Y2026.Day2
+      Y2026.Day5
       Y2026.Input
   other-modules:
       Paths_y2026
@@ -67,6 +68,7 @@ test-suite y2026-test
   other-modules:
       Unit.Y2026.Day1
       Unit.Y2026.Day2
+      Unit.Y2026.Day5
       Paths_y2026
   hs-source-dirs:
       test
