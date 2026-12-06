@@ -24,6 +24,7 @@ library
       Lib.Args
       Lib.Day
       Lib.Grid
+      Lib.Input
       Lib.Types
       Lib.Util
       Lib.Year
