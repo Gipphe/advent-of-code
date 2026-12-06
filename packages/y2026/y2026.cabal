@@ -23,6 +23,7 @@ library
   exposed-modules:
       Y2026.Day1
       Y2026.Day2
+      Y2026.Day6
       Y2026.Input
   other-modules:
       Paths_y2026
