@@ -4,7 +4,8 @@ module Y2020.Day11
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Applicative ((<|>))
 import Control.Monad (join)

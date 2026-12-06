@@ -4,7 +4,8 @@ module Y2020.Day3
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List.NonEmpty qualified as NonEmpty
 

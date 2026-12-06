@@ -4,7 +4,8 @@ module Y2020.Day14
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)

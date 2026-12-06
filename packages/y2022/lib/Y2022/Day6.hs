@@ -4,11 +4,12 @@ module Y2022.Day6
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Containers.ListUtils (nubIntOn)
-
 import Lib.Util (trim)
+
 import Y2022.Input qualified as Input
 
 

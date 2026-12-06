@@ -4,11 +4,13 @@ module Y2021.Day4
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Bifunctor (Bifunctor (second), bimap)
 import Data.List (transpose)
 import Data.Void (Void)
+import Lib.Util (splitOnDoubleNewline, trim)
 import Text.Megaparsec
     ( Parsec
     , errorBundlePretty
@@ -22,7 +24,6 @@ import Text.Megaparsec.Char (char, digitChar)
 
 import Data.List.NonEmpty qualified as NonEmpty
 
-import Lib.Util (splitOnDoubleNewline, trim)
 import Y2021.Input qualified as Input
 
 
@@ -36,7 +37,11 @@ task2 = computeTask2 <$> parsedInput
 
 computeTask1 :: ([Int], [Board]) -> Int
 computeTask1 =
-    uncurry (*) . second getUnMarkedSum . maybe (error "missing board") NonEmpty.head . NonEmpty.nonEmpty . uncurry iterateBoards
+    uncurry (*)
+        . second getUnMarkedSum
+        . maybe (error "missing board") NonEmpty.head
+        . NonEmpty.nonEmpty
+        . uncurry iterateBoards
 
 
 computeTask2 :: ([Int], [Board]) -> Int

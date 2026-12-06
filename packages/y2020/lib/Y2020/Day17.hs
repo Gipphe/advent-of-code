@@ -4,13 +4,14 @@ module Y2020.Day17
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Vector (Vector, (!?))
+import Lib.Util (uncurry4)
 
 import Data.Vector qualified as V
 
-import Lib.Util (uncurry4)
 import Y2020.Input qualified as Input
 
 

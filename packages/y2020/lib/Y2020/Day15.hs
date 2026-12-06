@@ -4,17 +4,18 @@ module Y2020.Day15
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Monad.ST (ST, runST)
 import Data.Foldable (foldlM, toList)
 import Data.Sequence (Seq (..))
 import Data.Vector.Unboxed.Mutable (MVector)
+import Lib.Util (split)
 
 import Data.Sequence qualified as Seq
 import Data.Vector.Unboxed.Mutable qualified as V
 
-import Lib.Util (split)
 import Y2020.Input qualified as Input
 
 

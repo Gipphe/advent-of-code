@@ -2,7 +2,8 @@ module Y2026.Input
     ( day1
     , day1Example
     , day2
-    ) where
+    )
+where
 
 
 day1 :: IO String

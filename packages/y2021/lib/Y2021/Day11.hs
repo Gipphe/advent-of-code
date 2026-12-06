@@ -4,15 +4,16 @@ module Y2021.Day11
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Char (digitToInt)
 import Data.Map.Strict (Map)
+import Lib.Types (Point (..))
 
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S
 
-import Lib.Types (Point (..))
 import Y2021.Input qualified as Input
 
 

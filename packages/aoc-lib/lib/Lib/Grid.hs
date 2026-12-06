@@ -7,7 +7,8 @@ module Lib.Grid
     , fromList
     , size
     , map
-    ) where
+    )
+where
 
 import Data.Vector.Generic (Vector, (!?))
 import Prelude hiding (lookup, map)

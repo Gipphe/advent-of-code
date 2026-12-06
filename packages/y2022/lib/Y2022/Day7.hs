@@ -4,18 +4,19 @@ module Y2022.Day7
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Functor.Identity (Identity (Identity), runIdentity)
 import Data.List (isPrefixOf, sort)
 import Data.List.NonEmpty (nonEmpty)
 import Data.Map.Strict (Map)
 import Data.Sequence (Seq (Empty, (:<|), (:|>)), (|>))
+import Lib.Util (split)
 
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Map.Strict qualified as M
 
-import Lib.Util (split)
 import Y2022.Input qualified as Input
 
 

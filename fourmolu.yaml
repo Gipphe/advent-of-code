@@ -2,7 +2,7 @@
 indentation: 4
 
 # Max line length for automatic line breaking
-column-limit: none
+column-limit: 100
 
 # Styling of arrows in type signatures (choices: trailing, leading, or leading-args)
 function-arrows: leading
@@ -41,7 +41,7 @@ let-style: auto
 in-style: left-align
 
 # Styling of if-statements (choices: indented or hanging)
-if-style: hanging
+if-style: indented
 
 # Whether to put parentheses around a single constraint (choices: auto, always, or never)
 single-constraint-parens: always
@@ -65,7 +65,7 @@ trailing-section-operators: false
 unicode: never
 
 # Give the programmer more choice on where to insert blank lines
-respectful: true
+respectful: false
 
 # Fixity information for operators
 fixities: []

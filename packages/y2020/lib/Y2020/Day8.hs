@@ -4,7 +4,8 @@ module Y2020.Day8
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Bifunctor (first)
 import Data.Maybe (mapMaybe)
@@ -52,7 +53,11 @@ computeTask2 input =
 
 
 type ProgramPointer = Int
+
+
 type Events = Set ProgramPointer
+
+
 type Accumulator = Int
 
 

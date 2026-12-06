@@ -4,19 +4,20 @@ module Y2021.Day9
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Char (digitToInt)
 import Data.List (sortOn)
 import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Ord (Down (Down))
 import Data.Vector (Vector)
-
 import Lib.Grid (Grid)
 import Lib.Types (Point (..), arePointsAdjacent)
-import Y2021.Input qualified as Input
 
 import Lib.Grid qualified as G
+
+import Y2021.Input qualified as Input
 
 
 task1 :: IO Int

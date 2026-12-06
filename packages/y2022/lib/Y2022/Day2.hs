@@ -4,7 +4,8 @@ module Y2022.Day2
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Y2022.Input qualified as Input
 

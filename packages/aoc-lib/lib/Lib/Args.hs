@@ -4,7 +4,8 @@ module Lib.Args
     , Selection (..)
     , evalSelection
     , Specifier (..)
-    ) where
+    )
+where
 
 import Data.Char (isDigit)
 import Data.List (isInfixOf)

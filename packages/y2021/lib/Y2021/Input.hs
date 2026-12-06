@@ -16,7 +16,8 @@ module Y2021.Input
     , day10
     , day11
     , day12
-    ) where
+    )
+where
 
 
 day1 :: IO String

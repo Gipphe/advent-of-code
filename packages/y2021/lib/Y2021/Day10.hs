@@ -4,11 +4,12 @@ module Y2021.Day10
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Maybe (isNothing, mapMaybe)
-
 import Lib.Util (median)
+
 import Y2021.Input qualified as Input
 
 

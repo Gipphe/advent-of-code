@@ -4,7 +4,8 @@ module Y2020.Day16
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
@@ -12,6 +13,7 @@ import Data.Function (on)
 import Data.List (isPrefixOf, sortOn, transpose, (\\))
 import Data.Map.Strict (Map)
 import Data.Void (Void)
+import Lib.Util (splitOnDoubleNewline)
 import Text.Megaparsec
     ( Parsec
     , errorBundlePretty
@@ -26,7 +28,6 @@ import Text.Megaparsec.Char (char, digitChar, eol, letterChar, string)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Map.Strict qualified as M
 
-import Lib.Util (splitOnDoubleNewline)
 import Y2020.Input qualified as Input
 
 
@@ -138,12 +139,22 @@ parseRules = first errorBundlePretty . parse rulesP ""
 
 parseTicket :: String -> Either String Ticket
 parseTicket =
-    first errorBundlePretty . parse ticketP "" . unlines . maybe [] NonEmpty.tail . NonEmpty.nonEmpty . lines
+    first errorBundlePretty
+        . parse ticketP ""
+        . unlines
+        . maybe [] NonEmpty.tail
+        . NonEmpty.nonEmpty
+        . lines
 
 
 parseOtherTickets :: String -> Either String [Ticket]
 parseOtherTickets =
-    first errorBundlePretty . parse ticketsP "" . unlines . maybe [] NonEmpty.tail . NonEmpty.nonEmpty . lines
+    first errorBundlePretty
+        . parse ticketsP ""
+        . unlines
+        . maybe [] NonEmpty.tail
+        . NonEmpty.nonEmpty
+        . lines
 
 
 rulesP :: Parser [Rule]

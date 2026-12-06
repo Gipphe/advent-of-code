@@ -2,7 +2,8 @@ module Lib.Types
     ( arePointsAdjacent
     , Point (..)
     , NewlineList (..)
-    ) where
+    )
+where
 
 import Data.List (intercalate)
 

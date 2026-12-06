@@ -4,7 +4,8 @@ module Y2020.Day6
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List (group, nub, sort)
 import Lib.Util (splitOnDoubleNewline)

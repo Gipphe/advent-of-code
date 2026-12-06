@@ -4,11 +4,12 @@ module Y2021.Day7
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List (sort)
-
 import Lib.Util (split)
+
 import Y2021.Input qualified as Input
 
 

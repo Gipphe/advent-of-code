@@ -4,17 +4,18 @@ module Y2022.Day5
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Char (isAlpha)
 import Data.List (transpose)
 import Data.Maybe (mapMaybe)
 import Data.Vector (Vector)
+import Lib.Util (headMaybe, split, splitOnDoubleNewline)
 
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Vector qualified as V
 
-import Lib.Util (headMaybe, split, splitOnDoubleNewline)
 import Y2022.Input qualified as Input
 
 
@@ -62,10 +63,11 @@ stepSingle crates ((Move {from, to, n}) : rest) =
                 crates' =
                     crates V.// [(from, newFromStack'), (to, newToStack')]
             in
-                if newN <= 0 then
-                    (crates', rest)
-                else
-                    (crates', (Move from to newN : rest))
+                if newN <= 0
+                    then
+                        (crates', rest)
+                    else
+                        (crates', (Move from to newN : rest))
         _ -> (crates, rest)
   where
     newN = n - 1

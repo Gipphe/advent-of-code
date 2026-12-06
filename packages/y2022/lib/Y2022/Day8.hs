@@ -4,7 +4,8 @@ module Y2022.Day8
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List (intercalate, singleton)
 import Data.Monoid (Product (Product), Sum (Sum), getProduct, getSum)

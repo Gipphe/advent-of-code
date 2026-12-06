@@ -2,7 +2,8 @@ module Y2021.Day12
     ( task1
     , computeTask1
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Bifunctor (bimap)
 import Data.Char (isUpper)

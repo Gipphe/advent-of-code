@@ -2,7 +2,8 @@ module Y2020.Day1
     ( task1
     , task2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List (find)
 

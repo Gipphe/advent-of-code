@@ -4,14 +4,15 @@ module Y2021.Day6
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Arrow ((&&&))
 import Data.List (group, sort)
+import Lib.Util (split)
 
 import Data.List.NonEmpty qualified as NonEmpty
 
-import Lib.Util (split)
 import Y2021.Input qualified as Input
 
 
@@ -38,10 +39,11 @@ iterateFish n fs = iterateFish (n - 1) $ genFish fs
 
 genFish :: [FishGroup] -> [FishGroup]
 genFish fs =
-    if new == 0 then
-        rest
-    else
-        FishGroup 6 new : FishGroup 8 new : rest
+    if new == 0
+        then
+            rest
+        else
+            FishGroup 6 new : FishGroup 8 new : rest
   where
     (z, nz) = span ((<= 0) . lifetime) $ sort fs
     rest = (\(FishGroup l n) -> FishGroup (l - 1) n) <$> nz

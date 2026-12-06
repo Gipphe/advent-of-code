@@ -4,7 +4,8 @@ module Y2020.Day10
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Sequence (Seq (..), (<|))
 
@@ -52,12 +53,15 @@ computeTask2 = go 0 $ Seq.singleton 1
 findDiffs :: Jolt -> Jolts -> Seq Int
 findDiffs currentJolt = \case
     j :<| js ->
-        if j - currentJolt == 1 then
-            1 <| findDiffs j js
-        else
-            3 <| findDiffs j js
+        if j - currentJolt == 1
+            then
+                1 <| findDiffs j js
+            else
+                3 <| findDiffs j js
     Empty -> mempty
 
 
 type Jolts = Seq Jolt
+
+
 type Jolt = Int

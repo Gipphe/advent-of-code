@@ -4,7 +4,8 @@ module Y2020.Day2
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Bifunctor (first)
 import Data.Vector (Vector, (!?))

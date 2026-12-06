@@ -8,7 +8,8 @@ module Lib.Day
     , Task
     , runTask'
     , runTask
-    ) where
+    )
+where
 
 import Control.DeepSeq (NFData, force)
 import Control.Exception (evaluate)

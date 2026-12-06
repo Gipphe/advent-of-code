@@ -1,6 +1,7 @@
 module Lib.Year
     ( runYear
-    ) where
+    )
+where
 
 import Data.List (intersperse)
 import Data.Time.Clock.POSIX (getPOSIXTime)
@@ -26,10 +27,11 @@ runYear year days daySelection = do
   where
     selection = evalSelection daySelection
     selectedDays =
-        if S.size selection == 0 then
-            days
-        else
-            M.elems
-                $ M.restrictKeys
-                    (M.fromList $ fmap (\d -> (someDayNumber d, d)) days)
-                    (evalSelection daySelection)
+        if S.size selection == 0
+            then
+                days
+            else
+                M.elems
+                    $ M.restrictKeys
+                        (M.fromList $ fmap (\d -> (someDayNumber d, d)) days)
+                        (evalSelection daySelection)

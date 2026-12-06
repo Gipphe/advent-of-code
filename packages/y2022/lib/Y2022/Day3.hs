@@ -4,7 +4,8 @@ module Y2022.Day3
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Char (isLower, ord)
 import Data.List (find)
@@ -54,15 +55,17 @@ data Side = L | R
 
 searchRucksack :: Map Char Side -> Rucksack -> Char
 searchRucksack m (Rucksack (x : l) r) =
-    if M.lookup x m == Just R then
-        x
-    else
-        searchRucksack (M.insert x L m) (Rucksack l r)
+    if M.lookup x m == Just R
+        then
+            x
+        else
+            searchRucksack (M.insert x L m) (Rucksack l r)
 searchRucksack m (Rucksack [] (x : r)) =
-    if M.lookup x m == Just L then
-        x
-    else
-        searchRucksack (M.insert x R m) (Rucksack [] r)
+    if M.lookup x m == Just L
+        then
+            x
+        else
+            searchRucksack (M.insert x R m) (Rucksack [] r)
 searchRucksack m _ = error $ "Unable to find error: " <> show m
 
 

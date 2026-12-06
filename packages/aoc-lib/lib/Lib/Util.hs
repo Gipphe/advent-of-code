@@ -12,7 +12,8 @@ module Lib.Util
     , medianOfMedians
     , traceShowLabelId
     , headMaybe
-    ) where
+    )
+where
 
 import Control.Applicative (Alternative (..), (<**>))
 import Control.Arrow (second)

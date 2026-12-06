@@ -4,9 +4,11 @@ module Y2022.Day4
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Lib.Util (split)
+
 import Y2022.Input qualified as Input
 
 

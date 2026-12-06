@@ -4,7 +4,8 @@ module Y2021.Day5
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Void (Void)
 import Text.Megaparsec (errorBundlePretty, parse, sepEndBy1, some)

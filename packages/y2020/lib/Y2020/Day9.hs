@@ -4,7 +4,8 @@ module Y2020.Day9
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Maybe (fromMaybe)
 import Data.Vector (Vector, (!?))
@@ -53,16 +54,19 @@ computeTask2 input = maximum range + minimum range
 
 
 type Pointer = Int
+
+
 type PreviousNumbersLength = Int
 
 
 check :: PreviousNumbersLength -> Pointer -> Vector Int -> Either String Int
 check lim pp xs = do
     thisNumber <- maybe (Left "pp out of bounds") pure $ xs !? pp
-    if thisNumber `S.member` possibleNextValues then
-        check lim (pp + 1) xs
-    else
-        Right thisNumber
+    if thisNumber `S.member` possibleNextValues
+        then
+            check lim (pp + 1) xs
+        else
+            Right thisNumber
   where
     previousValues = Vec.slice (pp - lim) lim xs
     possibleNextValues =

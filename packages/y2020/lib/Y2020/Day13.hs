@@ -4,14 +4,15 @@ module Y2020.Day13
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List (find, sortOn)
 import Data.Maybe (catMaybes, fromJust, mapMaybe)
+import Lib.Util (split)
 
 import Data.List.NonEmpty qualified as NonEmpty
 
-import Lib.Util (split)
 import Y2020.Input qualified as Input
 
 

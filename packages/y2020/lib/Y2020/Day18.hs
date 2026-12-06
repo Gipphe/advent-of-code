@@ -4,15 +4,16 @@ module Y2020.Day18
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
 import Data.Void (Void)
+import Lib.Util (chainl1)
 import Text.Megaparsec (Parsec, errorBundlePretty, parse, sepEndBy)
 import Text.Megaparsec.Char (char, digitChar, eol)
 
-import Lib.Util (chainl1)
 import Y2020.Input qualified as Input
 
 

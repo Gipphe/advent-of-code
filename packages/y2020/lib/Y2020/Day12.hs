@@ -4,7 +4,8 @@ module Y2020.Day12
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Y2020.Input qualified as Input
 

@@ -4,7 +4,8 @@ module Y2020.Day7
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Control.Applicative ((<|>))
 import Data.Bifunctor (first)
@@ -97,6 +98,8 @@ data Bag = Bag Adjective Color
 
 
 type Adjective = Int
+
+
 type Color = Int
 
 

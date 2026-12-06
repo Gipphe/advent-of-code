@@ -4,13 +4,15 @@ module Y2021.Day8
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.Functor (($>))
 import Data.List (find)
 import Data.Maybe (fromMaybe)
 import Data.Set (Set)
 import Data.Void (Void)
+import Lib.Util (digitsToDecimal)
 import Text.Megaparsec
     ( Parsec
     , choice
@@ -24,7 +26,6 @@ import Text.Megaparsec.Char (char, space)
 import Data.Map.Lazy qualified as M
 import Data.Set qualified as S
 
-import Lib.Util (digitsToDecimal)
 import Y2021.Input qualified as Input
 
 

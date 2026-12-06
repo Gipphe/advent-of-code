@@ -13,10 +13,10 @@ import Data.Char (isDigit)
 import Data.List (isPrefixOf)
 import Data.List.NonEmpty (NonEmpty ((:|)), nonEmpty)
 import Data.Maybe (maybeToList)
+import Lib.Util (trim)
 
 import Data.List.NonEmpty qualified as NonEmpty
 
-import Lib.Util (trim)
 import Y2023.Input qualified as Input
 
 
@@ -34,7 +34,9 @@ computeTask1 = foldl' (+) 0 . fmap computeLine
 
 computeLine :: String -> Int
 computeLine [] = 0
-computeLine xs = read . (\s -> if null s then "0" else s) . (\(f, l) -> maybeToList f <> maybeToList l) $ foldl' go (Nothing, Nothing) xs
+computeLine xs =
+    read . (\s -> if null s then "0" else s) . (\(f, l) -> maybeToList f <> maybeToList l)
+        $ foldl' go (Nothing, Nothing) xs
   where
     go :: (Maybe Char, Maybe Char) -> Char -> (Maybe Char, Maybe Char)
     go fl c
@@ -76,10 +78,11 @@ parseDigit :: String -> Maybe (Char, String)
 parseDigit s = asum $ go <$> digits
   where
     go (digit, i) =
-        if digit `isPrefixOf` s then -- Instead of returning `drop (length digit) s`, we return `tail s` to catch edge cases like `eightwo`.
-            Just (i, maybe [] NonEmpty.tail $ nonEmpty s)
-        else
-            Nothing
+        if digit `isPrefixOf` s -- Instead of returning `drop (length digit) s`, we return `tail s` to catch edge cases like `eightwo`.
+            then
+                Just (i, maybe [] NonEmpty.tail $ nonEmpty s)
+            else
+                Nothing
 
 
 digits :: [(String, Char)]

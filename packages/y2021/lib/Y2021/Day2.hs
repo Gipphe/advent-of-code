@@ -4,7 +4,8 @@ module Y2021.Day2
     , computeTask1
     , computeTask2
     , parsedInput
-    ) where
+    )
+where
 
 import Data.List (isPrefixOf)
 import Data.Maybe (fromMaybe)
