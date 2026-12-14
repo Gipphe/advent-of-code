@@ -8,8 +8,7 @@ module Y2020.Day3
 where
 
 import Data.List.NonEmpty qualified as NonEmpty
-
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [String]
@@ -17,7 +16,7 @@ parseInput = lines
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day3
+parsedInput = parseInput <$> Input.read "day3"
 
 
 task1 :: IO Int

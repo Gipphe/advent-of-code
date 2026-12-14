@@ -26,7 +26,7 @@ import Text.Megaparsec.Char (char, space)
 import Data.Map.Lazy qualified as M
 import Data.Set qualified as S
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -103,7 +103,7 @@ isUniqueDigit x
 
 
 parsedInput :: IO [Message]
-parsedInput = parseInput <$> Input.day8
+parsedInput = parseInput <$> Input.read "day8"
 
 
 data Message = Message

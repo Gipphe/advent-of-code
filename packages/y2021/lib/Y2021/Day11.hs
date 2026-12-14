@@ -14,7 +14,7 @@ import Lib.Types (Point (..))
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -100,7 +100,7 @@ parseInput =
 
 
 parsedInput :: IO OctoGrid
-parsedInput = parseInput <$> Input.day11
+parsedInput = parseInput <$> Input.read "day11"
 
 
 newtype Octo = Octo

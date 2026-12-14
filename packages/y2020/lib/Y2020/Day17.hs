@@ -12,7 +12,7 @@ import Lib.Util (uncurry4)
 
 import Data.Vector qualified as V
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 ----------------
@@ -183,7 +183,7 @@ parseInput s = mkHCube . pure . pure $ fmap isLiveCell <$> lines s
 
 
 parsedInput :: IO HCube
-parsedInput = parseInput <$> Input.day17
+parsedInput = parseInput <$> Input.read "day17"
 
 
 mkHCube :: [[[[Bool]]]] -> HCube

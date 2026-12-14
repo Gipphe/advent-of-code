@@ -10,7 +10,7 @@ where
 import Data.List (sort)
 import Lib.Util (split)
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -59,4 +59,4 @@ parseInput = fmap read . split ','
 
 
 parsedInput :: IO [Int]
-parsedInput = parseInput <$> Input.day7
+parsedInput = parseInput <$> Input.read "day7"

@@ -14,7 +14,7 @@ import Lib.Util (chainl1)
 import Text.Megaparsec (Parsec, errorBundlePretty, parse, sepEndBy)
 import Text.Megaparsec.Char (char, digitChar, eol)
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 ----------------
@@ -93,7 +93,7 @@ parseInput2 = either error id . parseExprsP2 . filter (/= ' ')
 
 
 parsedInput :: IO String
-parsedInput = Input.day18
+parsedInput = Input.read "day18"
 
 
 addOp :: Parser (Expr a -> Expr a -> Expr a)

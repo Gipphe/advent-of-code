@@ -13,7 +13,7 @@ import Lib.Util (split)
 
 import Data.List.NonEmpty qualified as NonEmpty
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> (Int, [Maybe Int])
@@ -23,7 +23,7 @@ parseInput _ = error "Not two lines"
 
 
 parsedInput :: IO (Int, [Maybe Int])
-parsedInput = parseInput <$> Input.day13
+parsedInput = parseInput <$> Input.read "day13"
 
 
 task1 :: IO Int

@@ -19,7 +19,7 @@ import Text.Megaparsec.Char (char, eol)
 
 import Data.Vector qualified as Vec
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> Vector (Vector Seat)
@@ -27,7 +27,7 @@ parseInput = either error id . parseSeats
 
 
 parsedInput :: IO (Vector (Vector Seat))
-parsedInput = parseInput <$> Input.day11
+parsedInput = parseInput <$> Input.read "day11"
 
 
 task1 :: IO Int

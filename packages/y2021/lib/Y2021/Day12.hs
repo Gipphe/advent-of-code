@@ -13,7 +13,7 @@ import Data.Set (Set)
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -57,7 +57,7 @@ isSmallCave _ = False
 
 
 parsedInput :: IO (Map Cave [Cave])
-parsedInput = parseRelations <$> Input.day12
+parsedInput = parseRelations <$> Input.read "day12"
 
 
 parseRelations :: String -> Map Cave [Cave]

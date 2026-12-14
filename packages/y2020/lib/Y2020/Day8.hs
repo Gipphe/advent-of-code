@@ -17,7 +17,7 @@ import Data.List.NonEmpty qualified as NonEmpty
 import Data.Set qualified as S
 import Data.Vector qualified as Vec
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> Program
@@ -25,7 +25,7 @@ parseInput = either (error "Couldn't parse input") id . parseProgram
 
 
 parsedInput :: IO Program
-parsedInput = parseInput <$> Input.day8
+parsedInput = parseInput <$> Input.read "day8"
 
 
 task1 :: IO Int

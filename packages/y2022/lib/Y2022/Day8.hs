@@ -14,7 +14,7 @@ import Data.Vector (Vector)
 
 import Data.Vector qualified as V
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> Forest
@@ -27,7 +27,7 @@ parseInput =
 
 
 parsedInput :: IO Forest
-parsedInput = parseInput <$> Input.day8
+parsedInput = parseInput <$> Input.read "day8"
 
 
 task1 :: IO Int

@@ -10,7 +10,7 @@ where
 import Data.List (group, nub, sort)
 import Lib.Util (splitOnDoubleNewline)
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [String]
@@ -18,7 +18,7 @@ parseInput = fmap (unwords . lines) . splitOnDoubleNewline
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day6
+parsedInput = parseInput <$> Input.read "day6"
 
 
 task1 :: IO Int

@@ -11,7 +11,7 @@ import Data.Sequence (Seq (..), (<|))
 
 import Data.Sequence qualified as Seq
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> Jolts
@@ -19,7 +19,7 @@ parseInput = Seq.sort . Seq.fromList . fmap read . lines
 
 
 parsedInput :: IO Jolts
-parsedInput = parseInput <$> Input.day10
+parsedInput = parseInput <$> Input.read "day10"
 
 
 task1 :: IO Int

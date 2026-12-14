@@ -21,13 +21,10 @@ source-repository head
 
 library
   exposed-modules:
-      Lib.Args
-      Lib.Day
       Lib.Grid
       Lib.Input
       Lib.Types
       Lib.Util
-      Lib.Year
   other-modules:
       Paths_aoc_lib
   hs-source-dirs:
@@ -52,7 +49,7 @@ library
       ViewPatterns
   ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations
   build-depends:
-      base
+      base >=4.6 && <5
     , containers
     , deepseq
     , extra

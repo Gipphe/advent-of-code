@@ -7,7 +7,7 @@ import Data.Ord (Down (..))
 
 import Data.Map.Strict qualified as Map
 
-import Y2026.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -31,4 +31,4 @@ calc mkOrd =
         . fmap read
         . lines
         . trim
-        <$> Input.day1
+        <$> Input.read "day1"

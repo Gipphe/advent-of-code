@@ -17,7 +17,7 @@ import Lib.Util (split)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Map.Strict qualified as M
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseDir :: String -> Dir
@@ -32,7 +32,7 @@ parseDir =
 
 
 parsedInput :: IO Dir
-parsedInput = parseDir <$> Input.day7
+parsedInput = parseDir <$> Input.read "day7"
 
 
 task1 :: IO Int

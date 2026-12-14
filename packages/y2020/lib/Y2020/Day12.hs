@@ -7,7 +7,7 @@ module Y2020.Day12
     )
 where
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [Action]
@@ -15,7 +15,7 @@ parseInput = fmap parseAction . lines
 
 
 parsedInput :: IO [Action]
-parsedInput = parseInput <$> Input.day12
+parsedInput = parseInput <$> Input.read "day12"
 
 
 task1 :: IO Int

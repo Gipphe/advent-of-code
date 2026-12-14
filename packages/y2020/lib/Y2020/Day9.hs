@@ -14,7 +14,7 @@ import Text.Read (readMaybe)
 import Data.Set qualified as S
 import Data.Vector qualified as Vec
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> Vector Int
@@ -26,7 +26,7 @@ parseInput =
 
 
 parsedInput :: IO (Vector Int)
-parsedInput = parseInput <$> Input.day9
+parsedInput = parseInput <$> Input.read "day9"
 
 
 task1 :: IO Int

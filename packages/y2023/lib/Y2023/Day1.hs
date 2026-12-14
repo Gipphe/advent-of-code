@@ -16,8 +16,7 @@ import Data.Maybe (maybeToList)
 import Lib.Util (trim)
 
 import Data.List.NonEmpty qualified as NonEmpty
-
-import Y2023.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -104,4 +103,4 @@ parseInput = lines . trim
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day1
+parsedInput = parseInput <$> Input.read "day1"

@@ -4,8 +4,7 @@ import Data.List.Extra (trim)
 import Data.Map.Strict (Map)
 
 import Data.Map.Strict qualified as Map
-
-import Y2026.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -56,4 +55,4 @@ waypoints = "roygbv"
 
 
 parsedInput :: IO String
-parsedInput = trim <$> Input.day2
+parsedInput = trim <$> Input.read "day2"

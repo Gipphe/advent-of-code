@@ -7,7 +7,7 @@ module Y2022.Day2
     )
 where
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [String]
@@ -15,7 +15,7 @@ parseInput = lines
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day2
+parsedInput = parseInput <$> Input.read "day2"
 
 
 task1 :: IO Int

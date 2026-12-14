@@ -10,7 +10,7 @@ where
 import Data.Containers.ListUtils (nubIntOn)
 import Lib.Util (trim)
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> String
@@ -18,7 +18,7 @@ parseInput = trim
 
 
 parsedInput :: IO String
-parsedInput = parseInput <$> Input.day6
+parsedInput = parseInput <$> Input.read "day6"
 
 
 task1 :: IO Int

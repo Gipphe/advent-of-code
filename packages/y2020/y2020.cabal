@@ -40,7 +40,6 @@ library
       Y2020.Day7
       Y2020.Day8
       Y2020.Day9
-      Y2020.Input
   other-modules:
       Paths_y2020
   hs-source-dirs:
@@ -66,7 +65,7 @@ library
   ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations
   build-depends:
       aoc-lib
-    , base
+    , base >=4.6 && <5
     , containers
     , deepseq
     , extra
@@ -82,26 +81,25 @@ test-suite y2020-test
   type: exitcode-stdio-1.0
   main-is: Main.hs
   other-modules:
-      Y2020.Day10Spec
-      Y2020.Day11Spec
-      Y2020.Day12Spec
-      Y2020.Day13Spec
-      Y2020.Day14Spec
-      Y2020.Day15Spec
-      Y2020.Day16Spec
-      Y2020.Day17Spec
-      Y2020.Day18Spec
-      Y2020.Day19Spec
-      Y2020.Day1Spec
-      Y2020.Day2Spec
-      Y2020.Day3Spec
-      Y2020.Day4Spec
-      Y2020.Day5Spec
-      Y2020.Day6Spec
-      Y2020.Day7Spec
-      Y2020.Day8Spec
-      Y2020.Day9Spec
-      Y2020Spec
+      Unit.Y2020.Day1
+      Unit.Y2020.Day10
+      Unit.Y2020.Day11
+      Unit.Y2020.Day12
+      Unit.Y2020.Day13
+      Unit.Y2020.Day14
+      Unit.Y2020.Day15
+      Unit.Y2020.Day16
+      Unit.Y2020.Day17
+      Unit.Y2020.Day18
+      Unit.Y2020.Day19
+      Unit.Y2020.Day2
+      Unit.Y2020.Day3
+      Unit.Y2020.Day4
+      Unit.Y2020.Day5
+      Unit.Y2020.Day6
+      Unit.Y2020.Day7
+      Unit.Y2020.Day8
+      Unit.Y2020.Day9
       Paths_y2020
   hs-source-dirs:
       test
@@ -123,9 +121,9 @@ test-suite y2020-test
       TemplateHaskell
       TypeFamilies
       ViewPatterns
-  ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations -threaded -rtsopts -with-rtsopts=-N
+  ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations -Wno-prepositive-qualified-module -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      base
+      base >=4.6 && <5
     , containers
     , deepseq
     , extra

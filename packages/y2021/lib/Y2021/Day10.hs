@@ -10,7 +10,7 @@ where
 import Data.Maybe (isNothing, mapMaybe)
 import Lib.Util (median)
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -94,4 +94,4 @@ parseInput = filter (not . null) . lines
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day10
+parsedInput = parseInput <$> Input.read "day10"

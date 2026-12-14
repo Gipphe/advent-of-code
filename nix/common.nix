@@ -8,7 +8,7 @@
   description = "Please see the README on GitHub at <https://github.com/Gipphe/advent-of-code#readme>";
 
   dependencies = [
-    "base"
+    "base >= 4.6 && < 5"
     "containers"
     "deepseq"
     "extra"

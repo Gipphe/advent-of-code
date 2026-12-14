@@ -24,7 +24,7 @@ import Text.Megaparsec (Parsec, choice, parse, sepBy, some)
 import Text.Megaparsec.Char (alphaNumChar, char, eol, string)
 import Text.Read (readMaybe)
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 data Passport m = Passport
@@ -144,7 +144,7 @@ parseInput =
 
 
 parsedInput :: IO [Passport Maybe]
-parsedInput = parseInput <$> Input.day4
+parsedInput = parseInput <$> Input.read "day4"
 
 
 task1 :: IO Int
