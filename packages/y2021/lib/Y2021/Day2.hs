@@ -11,7 +11,7 @@ import Data.List (isPrefixOf)
 import Data.Maybe (fromMaybe)
 import Text.Read (readMaybe)
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 data Instr = InstrUp Int | InstrDown Int | InstrForward Int
@@ -32,7 +32,7 @@ parseInput =
 
 
 parsedInput :: IO [Instr]
-parsedInput = parseInput <$> Input.day2
+parsedInput = parseInput <$> Input.read "day2"
 
 
 task1 :: IO Int

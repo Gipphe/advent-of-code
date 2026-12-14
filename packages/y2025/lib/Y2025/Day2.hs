@@ -9,7 +9,7 @@ where
 
 import Data.List.Extra (chunksOf, split)
 
-import Y2025.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -72,4 +72,4 @@ parseInput = fmap parseRange . split (== ',')
 
 
 parsedInput :: IO [(Int, Int)]
-parsedInput = parseInput <$> Input.day2
+parsedInput = parseInput <$> Input.read "day2"

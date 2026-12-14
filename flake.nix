@@ -33,13 +33,22 @@
             builtins.attrValues {
               inherit (ghc)
                 fourmolu
-                doctest
                 tasty-discover
                 ;
             };
           hls.enable = true;
           hoogle = true;
         };
+        overrides = { notest, ... }: {
+          y2020 = notest;
+          y2021 = notest;
+          y2022 = notest;
+          y2023 = notest;
+          y2025 = notest;
+          y2026 = notest;
+        };
+        compiler = "ghc912";
+        compat.enable = false;
         packages = {
           aoc-lib = {
             src = ./packages/aoc-lib;
@@ -51,8 +60,11 @@
               enable = true;
               dependencies = [ "aoc-lib" ];
             };
-            test.enable = true;
-            test.dependencies = common.test-suite.dependencies;
+            test = {
+              enable = true;
+              dependencies = common.test-suite.dependencies;
+              ghc-options = [ "-Wno-prepositive-qualified-module" ];
+            };
           };
           y2021 = {
             src = ./packages/y2021;

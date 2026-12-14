@@ -13,7 +13,7 @@ import Data.Char (digitToInt)
 import Data.List (transpose)
 import GHC.Float (int2Double)
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -85,4 +85,4 @@ parseInput = fmap (fmap digitToInt) . lines
 
 
 parsedInput :: IO [[Int]]
-parsedInput = parseInput <$> Input.day3
+parsedInput = parseInput <$> Input.read "day3"

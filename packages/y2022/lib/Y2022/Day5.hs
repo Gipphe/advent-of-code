@@ -16,11 +16,11 @@ import Lib.Util (headMaybe, split, splitOnDoubleNewline)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Vector qualified as V
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parsedInput :: IO (Crates, Procedure)
-parsedInput = parseInput <$> Input.day5
+parsedInput = parseInput <$> Input.read "day5"
 
 
 task1 :: IO String

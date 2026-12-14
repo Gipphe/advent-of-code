@@ -16,7 +16,7 @@ import Lib.Util (split)
 import Data.Sequence qualified as Seq
 import Data.Vector.Unboxed.Mutable qualified as V
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 ----------------
@@ -68,4 +68,4 @@ parseInput = Seq.fromList . fmap read . split ','
 
 
 parsedInput :: IO (Seq Int)
-parsedInput = parseInput <$> Input.day15
+parsedInput = parseInput <$> Input.read "day15"

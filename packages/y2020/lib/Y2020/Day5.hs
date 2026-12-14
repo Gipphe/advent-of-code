@@ -16,7 +16,7 @@ import Lib.Util (trim)
 import Text.Megaparsec (Parsec, count, parse, sepBy)
 import Text.Megaparsec.Char (char, eol)
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [Seat]
@@ -24,7 +24,7 @@ parseInput = either error id . parseSeats . trim
 
 
 parsedInput :: IO [Seat]
-parsedInput = parseInput <$> Input.day5
+parsedInput = parseInput <$> Input.read "day5"
 
 
 task1 :: IO Int

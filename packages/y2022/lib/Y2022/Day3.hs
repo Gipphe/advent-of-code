@@ -14,7 +14,7 @@ import Data.Maybe (fromJust)
 
 import Data.Map.Strict qualified as M
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [String]
@@ -22,7 +22,7 @@ parseInput = lines
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day3
+parsedInput = parseInput <$> Input.read "day3"
 
 
 task1 :: IO Int

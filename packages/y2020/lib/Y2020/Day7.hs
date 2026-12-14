@@ -21,7 +21,7 @@ import Text.Read (readMaybe)
 import Data.Map.Strict qualified as M
 import Data.Set qualified as S
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> BagRules
@@ -29,7 +29,7 @@ parseInput = either error id . parseBagRules
 
 
 parsedInput :: IO BagRules
-parsedInput = parseInput <$> Input.day7
+parsedInput = parseInput <$> Input.read "day7"
 
 
 task1 :: IO Int

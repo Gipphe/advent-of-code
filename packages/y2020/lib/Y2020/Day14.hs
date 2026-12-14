@@ -20,7 +20,7 @@ import Text.Megaparsec.Char (char, digitChar, eol, string)
 
 import Data.Set qualified as S
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [Instr]
@@ -28,7 +28,7 @@ parseInput = either error id . parseInstructions
 
 
 parsedInput :: IO [Instr]
-parsedInput = parseInput <$> Input.day14
+parsedInput = parseInput <$> Input.read "day14"
 
 
 task1 :: IO Int

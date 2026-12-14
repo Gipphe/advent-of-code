@@ -17,7 +17,7 @@ import Lib.Types (Point (..), arePointsAdjacent)
 
 import Lib.Grid qualified as G
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -153,7 +153,7 @@ parseInput = fmap (fmap digitToInt) . filter (not . null) . lines
 
 
 parsedInput :: IO [[Int]]
-parsedInput = parseInput <$> Input.day9
+parsedInput = parseInput <$> Input.read "day9"
 
 
 type IntGrid = Grid Vector Int

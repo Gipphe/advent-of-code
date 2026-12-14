@@ -11,7 +11,7 @@ where
 
 import Data.List.Extra (trim)
 
-import Y2025.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -48,7 +48,7 @@ parseInput = lines . trim
 
 
 parsedInput :: IO [String]
-parsedInput = parseInput <$> Input.day1
+parsedInput = parseInput <$> Input.read "day1"
 
 
 data Dial = Dial Int

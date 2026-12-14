@@ -9,7 +9,7 @@ where
 
 import Lib.Util (split)
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [Pair]
@@ -17,7 +17,7 @@ parseInput = fmap parsePair . lines
 
 
 parsedInput :: IO [Pair]
-parsedInput = parseInput <$> Input.day4
+parsedInput = parseInput <$> Input.read "day4"
 
 
 task1 :: IO Int

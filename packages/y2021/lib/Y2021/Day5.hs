@@ -13,7 +13,7 @@ import Text.Megaparsec.Char (char, digitChar, string)
 
 import Data.Map.Strict qualified as M
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -43,7 +43,7 @@ doWerk f =
 
 
 parsedInput :: IO Field
-parsedInput = parseInput <$> Input.day5
+parsedInput = parseInput <$> Input.read "day5"
 
 
 data Point = Point {-# UNPACK #-} !Int {-# UNPACK #-} !Int

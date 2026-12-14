@@ -13,7 +13,7 @@ import Lib.Util (split)
 
 import Data.List.NonEmpty qualified as NonEmpty
 
-import Y2021.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 task1 :: IO Int
@@ -60,7 +60,7 @@ parseInput =
 
 
 parsedInput :: IO [FishGroup]
-parsedInput = parseInput <$> Input.day6
+parsedInput = parseInput <$> Input.read "day6"
 
 
 data FishGroup = FishGroup

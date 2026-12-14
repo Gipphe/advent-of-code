@@ -28,7 +28,7 @@ import Text.Megaparsec.Char (char, digitChar, eol, letterChar, string)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Map.Strict qualified as M
 
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 ----------------
@@ -119,7 +119,7 @@ parseInput = either error id . parseGame
 
 
 parsedInput :: IO Game
-parsedInput = parseInput <$> Input.day16
+parsedInput = parseInput <$> Input.read "day16"
 
 
 parseGame :: String -> Either String Game

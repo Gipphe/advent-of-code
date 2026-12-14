@@ -29,7 +29,6 @@ library
       Y2022.Day6
       Y2022.Day7
       Y2022.Day8
-      Y2022.Input
   other-modules:
       Paths_y2022
   hs-source-dirs:
@@ -55,7 +54,7 @@ library
   ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations
   build-depends:
       aoc-lib
-    , base
+    , base >=4.6 && <5
     , containers
     , deepseq
     , extra
@@ -71,15 +70,14 @@ test-suite y2022-test
   type: exitcode-stdio-1.0
   main-is: Main.hs
   other-modules:
-      Y2022.Day1Spec
-      Y2022.Day2Spec
-      Y2022.Day3Spec
-      Y2022.Day4Spec
-      Y2022.Day5Spec
-      Y2022.Day6Spec
-      Y2022.Day7Spec
-      Y2022.Day8Spec
-      Y2022Spec
+      Unit.Y2022.Day1
+      Unit.Y2022.Day2
+      Unit.Y2022.Day3
+      Unit.Y2022.Day4
+      Unit.Y2022.Day5
+      Unit.Y2022.Day6
+      Unit.Y2022.Day7
+      Unit.Y2022.Day8
       Paths_y2022
   hs-source-dirs:
       test
@@ -103,7 +101,7 @@ test-suite y2022-test
       ViewPatterns
   ghc-options: -Weverything -Wno-unused-packages -Wno-all-missed-specializations -Wno-unsafe -Wno-implicit-prelude -Wno-missing-safe-haskell-mode -Wno-missing-kind-signatures -Wno-missing-local-signatures -Wno-missing-role-annotations -Wno-missing-import-lists -Wno-monomorphism-restriction -Wno-missed-specialisations -Wno-prepositive-qualified-module -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      base
+      base >=4.6 && <5
     , containers
     , deepseq
     , extra

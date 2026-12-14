@@ -15,8 +15,7 @@ import Text.Megaparsec.Char (char, digitChar, eol, letterChar, space)
 import Text.Read (readMaybe)
 
 import Data.Vector qualified as Vec
-
-import Y2020.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 data Pw = Pw
@@ -32,7 +31,7 @@ parseInput = either error id . parsePws
 
 
 parsedInput :: IO [Pw]
-parsedInput = parseInput <$> Input.day2
+parsedInput = parseInput <$> Input.read "day2"
 
 
 task1 :: IO Int

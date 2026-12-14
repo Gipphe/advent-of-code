@@ -11,7 +11,7 @@ import Data.List (sort)
 import Data.Ord (Down (Down, getDown))
 import Lib.Util (splitOnDoubleNewline)
 
-import Y2022.Input qualified as Input
+import Lib.Input qualified as Input
 
 
 parseInput :: String -> [[Int]]
@@ -19,7 +19,7 @@ parseInput = fmap (fmap read . lines) . splitOnDoubleNewline
 
 
 parsedInput :: IO [[Int]]
-parsedInput = parseInput <$> Input.day1
+parsedInput = parseInput <$> Input.read "day1"
 
 
 task1 :: IO Int
